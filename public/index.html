@@ -26,13 +26,38 @@
 <style>
 .phone-field{margin:18px 0 24px}.phone-field>label{display:block;font-weight:700;margin-bottom:10px}.phone-input-wrap{width:100%}.phone-input-wrap .iti{width:100%}.phone-input-wrap input{width:100%;box-sizing:border-box}.phone-field small{display:block;margin-top:8px;opacity:.75}
 </style>
+
+<style>
+/* Island Heritage Trail expandable itinerary */
+.itinerary-toggle{display:inline-block;margin:14px 0 8px;padding:11px 16px;border:1px solid #c59b52;background:transparent;color:#173a35;font:700 12px 'DM Sans',sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border-radius:3px}
+.itinerary-panel{margin:8px 0 18px;padding:20px;background:#f7f7f3;border-left:3px solid #c59b52;color:#53645d;line-height:1.7}
+.itinerary-panel[hidden]{display:none}
+.itinerary-panel h4{margin:0 0 12px;color:#173a35;font:600 1.35rem 'Playfair Display',serif}
+.itinerary-day{padding:11px 0;border-bottom:1px solid #e2e5df}
+.itinerary-day:last-child{border-bottom:0}
+.itinerary-day strong{display:block;color:#173a35;margin-bottom:3px}
+.itinerary-quote{display:inline-block;margin-top:12px;font-weight:700;color:#174f43;text-decoration:none}
+</style>
+
 </head>
 <body><div class="top">CURATED SRI LANKA JOURNEYS · LOCAL EXPERTS · MADE FOR YOU</div>
 <nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.png" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><a class="navbtn" href="/#contact">Plan My Trip</a></nav>
 <header class="hero"><div class="hero-in"><p class="eyebrow">A LITTLE ISLAND. A WORLD OF WONDER.</p><h1>Find your own<br>way through Sri Lanka.</h1><p>Ancient kingdoms, wild landscapes and warm island hospitality. Discover the real Sri Lanka on a journey shaped around you.</p><a class="btn gold" href="#journeys">Explore our journeys ↗</a><div class="trust"><span>Local knowledge</span><span>Private journeys</span><span>Thoughtfully planned</span></div></div></header>
 <section class="section" id="journeys"><div class="head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Journeys worth<br>remembering.</h2></div><p>Explore a few ways to experience the island. Every itinerary can be tailored to your pace. Prices are provided after checking your dates, group size and supplier availability.</p></div>
 <div class="cards">
-<article class="trip"><div class="photo sigiriya"><span>Culture & Heritage</span></div><div class="tripbody"><small>5 DAYS · PRIVATE JOURNEY</small><h3>Island Heritage Trail</h3><p>Discover ancient cities, sacred places and the stories behind Sri Lanka's remarkable past.</p><a href="#contact">Request a quote ↗</a></div></article>
+<article class="trip"><div class="photo sigiriya"><span>Culture & Heritage</span></div><div class="tripbody"><small>5 DAYS · PRIVATE JOURNEY</small><h3>Island Heritage Trail</h3><p>Discover ancient cities, sacred places and the stories behind Sri Lanka's remarkable past.</p>
+<button class="itinerary-toggle" type="button" aria-expanded="false" aria-controls="heritage-itinerary" onclick="(function(b){var p=document.getElementById('heritage-itinerary');var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));p.hidden=open;b.textContent=open?'View Full Itinerary +':'Hide Itinerary −';})(this)">View Full Itinerary +</button>
+<div class="itinerary-panel" id="heritage-itinerary" hidden>
+  <h4>5-Day Island Heritage Trail</h4>
+  <div class="itinerary-day"><strong>Day 1 – Arrival & Dambulla</strong>Airport pickup, travel to Dambulla, visit Dambulla Cave Temple and relax.</div>
+  <div class="itinerary-day"><strong>Day 2 – Sigiriya & Polonnaruwa</strong>Visit Sigiriya Rock Fortress, then explore the ancient city of Polonnaruwa and its historic ruins.</div>
+  <div class="itinerary-day"><strong>Day 3 – Dambulla to Kandy</strong>Enjoy a scenic countryside drive, visit a spice garden and the Temple of the Sacred Tooth Relic. Optional cultural dance show.</div>
+  <div class="itinerary-day"><strong>Day 4 – Explore Kandy</strong>Visit Kandy Lake, Royal Botanical Gardens in Peradeniya, local markets and traditional craft shops.</div>
+  <div class="itinerary-day"><strong>Day 5 – Departure</strong>Breakfast and private transfer towards Colombo or the airport.</div>
+  <p><strong>Tour planning:</strong> Private vehicle and driver can be arranged. Accommodation, meals and entrance tickets are quoted separately or as optional extras.</p>
+  <a class="itinerary-quote" href="#contact">Request a quote for this journey ↗</a>
+</div>
+<a href="#contact">Request a quote ↗</a></div></article>
 <article class="trip"><div class="photo safari"><span>Wildlife & Nature</span></div><div class="tripbody"><small>7 DAYS · NATURE ESCAPE</small><h3>Wild Sri Lanka</h3><p>Look for elephants, explore lush landscapes and experience the island's extraordinary biodiversity.</p><a href="#contact">Request a quote ↗</a></div></article>
 <article class="trip"><div class="photo coast"><span>Coast & Relaxation</span></div><div class="tripbody"><small>10 DAYS · ISLAND DISCOVERY</small><h3>Coast to Highlands</h3><p>Pair palm-fringed shores with misty tea country, scenic train rides and local experiences.</p><a href="#contact">Request a quote ↗</a></div></article></div></section>
 <section class="section" id="destinations"><div class="head"><div><p class="eyebrow">THE ISLAND IN PICTURES</p><h2>Discover Sri Lanka.</h2></div><p>From ancient heritage and hill-country railways to wildlife, tea country and the southern coast.</p></div><div class="cards destination-cards"><article class="trip"><div class="photo"><img src="/destination-1.jpg" alt="Sigiriya Rock, Sri Lanka" loading="lazy"></div><div class="tripbody"><h3>Sigiriya</h3><p>Explore the island’s remarkable ancient heritage.</p></div></article><article class="trip"><div class="photo"><img src="/destination-3.jpg" alt="Scenic train journey through Sri Lanka hill country" loading="lazy"></div><div class="tripbody"><h3>Hill Country</h3><p>Take in green mountains and scenic railway journeys.</p></div></article><article class="trip"><div class="photo"><img src="/destination-6.jpg" alt="Galle Lighthouse on Sri Lanka's southern coast" loading="lazy"></div><div class="tripbody"><h3>Southern Coast</h3><p>Discover historic coastal towns and ocean views.</p></div></article></div><p style="text-align:center;margin-top:32px"><a class="btn gold" href="/gallery.html">Explore the full photo gallery ↗</a></p></section>
