@@ -74,7 +74,7 @@
 <button class="folder-back" id="folderBack" type="button">← Back to all destinations</button>
 <h2 class="folder-heading" id="folderHeading"></h2>
 <div class="gallery-grid" id="galleryGrid">
-<article class="gallery-card" data-category="destinations" data-title="Sigiriya" data-folder="sigiriya"><img src="/seegiriya-01.jpg" alt="Sigiriya, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage · 4 photos</small><strong>Sigiriya</strong></div></article>
+<article class="gallery-card" data-category="destinations" data-title="Sigiriya"><img src="/destination-1.jpg" alt="Sigiriya Rock, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage</small><strong>Sigiriya</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Hill Country"><img src="/destination-2.jpg" alt="Sri Lanka hill country landscape" loading="lazy"><div class="gallery-caption"><small>Mountains & Railways</small><strong>Hill Country</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Ella"><img src="/destination-3.jpg" alt="Ella and scenic railway landscapes" loading="lazy"><div class="gallery-caption"><small>Highland Escape</small><strong>Ella</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Tea Country" data-folder="tea"><img src="/tea-country-01.jpg" alt="Sri Lanka tea country" loading="lazy"><div class="gallery-caption"><small>Green Landscapes · 7 photos</small><strong>Tea Country</strong></div></article>
@@ -84,10 +84,6 @@
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 1" hidden><img src="/galle-coastline-01.jpg" alt="Galle coastline, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Southern Coast</small><strong>Galle Coastline</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 2" hidden><img src="/galle-coastline-02.jpg" alt="Galle coastal scenery, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ocean Views</small><strong>Galle Coastline</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 3" hidden><img src="/galle-coastline-03.jpg" alt="Galle seaside landscape, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Coastal Beauty</small><strong>Galle Coastline</strong></div></article>
-<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 1" hidden><img src="/seegiriya-01.jpg" alt="Sigiriya Rock Fortress, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ancient Heritage</small><strong>Sigiriya</strong></div></article>
-<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 2" hidden><img src="/seegiriya-02.jpg" alt="Sigiriya landscape, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ancient Heritage</small><strong>Sigiriya</strong></div></article>
-<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 3" hidden><img src="/seegiriya-03.jpg" alt="Sigiriya surroundings, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Island Landscapes</small><strong>Sigiriya</strong></div></article>
-<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 4" hidden><img src="/seegiriya-04.jpg" alt="Sigiriya heritage site, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Island Landscapes</small><strong>Sigiriya</strong></div></article>
 
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 1" hidden><img src="/tea-country-01.jpg" alt="Tea country landscape 1, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Tea Plantations</small><strong>Tea Country</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 2" hidden><img src="/tea-country-02.jpg" alt="Tea country landscape 2, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Highland Views</small><strong>Tea Country</strong></div></article>
@@ -127,7 +123,7 @@ function showMainGallery(filter='all'){
 }
 function openFolder(name){
  activeFolder=name;document.getElementById('galleryIntro').style.display='none';document.getElementById('galleryFilters').style.display='none';
- folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':(name==='tea'?'Tea Country':'Sigiriya');folderHeading.classList.add('visible');
+ folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':'Tea Country';folderHeading.classList.add('visible');
  let visible=0;cards.forEach(card=>{const show=card.dataset.folderPhoto===name;card.hidden=!show;if(show)visible++;});
  empty.style.display=visible?'none':'block';
 }
@@ -177,5 +173,10 @@ document.addEventListener('keydown',e=>{
 });
 showMainGallery('all');
 </script>
+
+<a class="whatsapp-float" href="https://wa.me/818010306927?text=Hello%20CEYLVARON%20TOURS%2C%20I%27m%20interested%20in%20planning%20a%20trip%20to%20Sri%20Lanka." target="_blank" rel="noopener" aria-label="Chat with CEYLVARON TOURS on WhatsApp">
+<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.75 3.1 15.84c0 2.26.6 4.47 1.74 6.42L3 29l6.94-1.81a13.1 13.1 0 0 0 6.1 1.5h.01c7.13 0 12.94-5.76 12.94-12.85A12.78 12.78 0 0 0 16.04 3zm0 23.5h-.01a10.9 10.9 0 0 1-5.55-1.51l-.4-.24-4.12 1.08 1.1-4-.26-.41a10.64 10.64 0 0 1-1.66-5.58c0-5.94 4.89-10.77 10.9-10.77 2.91 0 5.65 1.12 7.7 3.16a10.63 10.63 0 0 1 3.2 7.61c0 5.94-4.89 10.77-10.9 10.77zm5.98-8.06c-.33-.16-1.94-.95-2.24-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.21-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.62-.98-.86-1.64-1.92-1.83-2.25-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.21.06-.4-.03-.56-.08-.16-.74-1.76-1.02-2.41-.27-.63-.54-.54-.74-.55h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.32c.16.21 2.3 3.47 5.57 4.86.78.33 1.39.53 1.86.68.78.24 1.49.21 2.05.13.63-.09 1.94-.79 2.21-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38z"/></svg>
+<span>WhatsApp</span></a>
+
 </body>
 </html>
