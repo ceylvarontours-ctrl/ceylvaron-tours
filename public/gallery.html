@@ -74,7 +74,7 @@
 <button class="folder-back" id="folderBack" type="button">← Back to all destinations</button>
 <h2 class="folder-heading" id="folderHeading"></h2>
 <div class="gallery-grid" id="galleryGrid">
-<article class="gallery-card" data-category="destinations" data-title="Sigiriya"><img src="/destination-1.jpg" alt="Sigiriya Rock, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage</small><strong>Sigiriya</strong></div></article>
+<article class="gallery-card" data-category="destinations" data-title="Sigiriya" data-folder="sigiriya"><img src="/seegiriya-01.jpg" alt="Sigiriya, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage · 4 photos</small><strong>Sigiriya</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Hill Country"><img src="/destination-2.jpg" alt="Sri Lanka hill country landscape" loading="lazy"><div class="gallery-caption"><small>Mountains & Railways</small><strong>Hill Country</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Ella"><img src="/destination-3.jpg" alt="Ella and scenic railway landscapes" loading="lazy"><div class="gallery-caption"><small>Highland Escape</small><strong>Ella</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Tea Country" data-folder="tea"><img src="/tea-country-01.jpg" alt="Sri Lanka tea country" loading="lazy"><div class="gallery-caption"><small>Green Landscapes · 7 photos</small><strong>Tea Country</strong></div></article>
@@ -84,6 +84,10 @@
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 1" hidden><img src="/galle-coastline-01.jpg" alt="Galle coastline, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Southern Coast</small><strong>Galle Coastline</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 2" hidden><img src="/galle-coastline-02.jpg" alt="Galle coastal scenery, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ocean Views</small><strong>Galle Coastline</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 3" hidden><img src="/galle-coastline-03.jpg" alt="Galle seaside landscape, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Coastal Beauty</small><strong>Galle Coastline</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 1" hidden><img src="/seegiriya-01.jpg" alt="Sigiriya Rock Fortress, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ancient Heritage</small><strong>Sigiriya</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 2" hidden><img src="/seegiriya-02.jpg" alt="Sigiriya landscape, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ancient Heritage</small><strong>Sigiriya</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 3" hidden><img src="/seegiriya-03.jpg" alt="Sigiriya surroundings, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Island Landscapes</small><strong>Sigiriya</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="sigiriya" data-title="Sigiriya 4" hidden><img src="/seegiriya-04.jpg" alt="Sigiriya heritage site, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Island Landscapes</small><strong>Sigiriya</strong></div></article>
 
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 1" hidden><img src="/tea-country-01.jpg" alt="Tea country landscape 1, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Tea Plantations</small><strong>Tea Country</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 2" hidden><img src="/tea-country-02.jpg" alt="Tea country landscape 2, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Highland Views</small><strong>Tea Country</strong></div></article>
@@ -123,7 +127,7 @@ function showMainGallery(filter='all'){
 }
 function openFolder(name){
  activeFolder=name;document.getElementById('galleryIntro').style.display='none';document.getElementById('galleryFilters').style.display='none';
- folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':'Tea Country';folderHeading.classList.add('visible');
+ folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':(name==='tea'?'Tea Country':'Sigiriya');folderHeading.classList.add('visible');
  let visible=0;cards.forEach(card=>{const show=card.dataset.folderPhoto===name;card.hidden=!show;if(show)visible++;});
  empty.style.display=visible?'none':'block';
 }
