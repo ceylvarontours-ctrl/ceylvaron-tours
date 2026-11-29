@@ -28,15 +28,33 @@
 </style>
 
 <style>
-/* Island Heritage Trail expandable itinerary */
-.itinerary-toggle{display:inline-block;margin:14px 0 8px;padding:11px 16px;border:1px solid #c59b52;background:transparent;color:#173a35;font:700 12px 'DM Sans',sans-serif;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;border-radius:3px}
-.itinerary-panel{margin:8px 0 18px;padding:20px;background:#f7f7f3;border-left:3px solid #c59b52;color:#53645d;line-height:1.7}
-.itinerary-panel[hidden]{display:none}
-.itinerary-panel h4{margin:0 0 12px;color:#173a35;font:600 1.35rem 'Playfair Display',serif}
-.itinerary-day{padding:11px 0;border-bottom:1px solid #e2e5df}
-.itinerary-day:last-child{border-bottom:0}
-.itinerary-day strong{display:block;color:#173a35;margin-bottom:3px}
-.itinerary-quote{display:inline-block;margin-top:12px;font-weight:700;color:#174f43;text-decoration:none}
+/* Premium Island Heritage Trail itinerary */
+.heritage-itinerary-toggle{display:inline-flex;align-items:center;gap:10px;margin:16px 0 8px;padding:13px 18px;border:1px solid #c6a15e;background:#173a35;color:#fff;font:700 11px 'DM Sans',sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer;border-radius:2px;transition:background .2s ease,transform .2s ease}
+.heritage-itinerary-toggle:hover{background:#24574d;transform:translateY(-1px)}
+.heritage-itinerary{margin:16px 0 20px;padding:clamp(18px,3vw,30px);background:linear-gradient(145deg,#f8f7f2,#fff);border:1px solid #e5dfd1;border-top:3px solid #c6a15e;box-shadow:0 14px 34px rgba(23,58,53,.07);color:#66736e}
+.heritage-itinerary[hidden]{display:none}
+.heritage-itinerary-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px;padding-bottom:17px;border-bottom:1px solid #e5dfd1}
+.heritage-itinerary-kicker{margin:0 0 6px;color:#a17d3e;font:700 10px 'DM Sans',sans-serif;letter-spacing:2px;text-transform:uppercase}
+.heritage-itinerary-title{margin:0;color:#173a35;font:600 clamp(1.5rem,3vw,2rem)/1.15 'Playfair Display',serif}
+.heritage-itinerary-meta{flex:none;color:#8a938d;font:700 10px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.heritage-day{display:grid;grid-template-columns:48px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid #e9e7df}
+.heritage-day:last-of-type{border-bottom:0}
+.heritage-day-number{display:flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #d7c39a;border-radius:50%;color:#9b793f;font:600 15px 'Playfair Display',serif}
+.heritage-day h5{margin:0 0 5px;color:#173a35;font:600 1.08rem 'Playfair Display',serif}
+.heritage-day p{margin:0;color:#68756f;font:400 13px/1.75 'DM Sans',sans-serif}
+.heritage-note{margin:18px 0 0;padding:15px 16px;background:#edf1ed;color:#53645d;font:400 12px/1.7 'DM Sans',sans-serif}
+.heritage-note strong{color:#173a35}
+.heritage-quote{display:inline-flex;align-items:center;gap:8px;margin-top:18px;padding:13px 18px;background:#c6a15e;color:#173a35!important;text-decoration:none;font:700 11px 'DM Sans',sans-serif;letter-spacing:1px;text-transform:uppercase}
+
+.heritage-day{grid-template-columns:48px minmax(0,1fr);align-items:start}
+.heritage-day-content{min-width:0}
+.heritage-day-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 2px}
+.heritage-day-media figure{margin:0;min-width:0}
+.heritage-day-media img{display:block;width:100%;height:150px;object-fit:cover;border-radius:3px;background:#e8e5dc}
+.heritage-day-media figcaption{margin-top:5px;color:#87918a;font:400 10px/1.45 'DM Sans',sans-serif}
+.heritage-day-media a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+@media(max-width:520px){.heritage-day-media{grid-template-columns:1fr 1fr}.heritage-day-media img{height:118px}}
+@media(max-width:520px){.heritage-itinerary-head{display:block}.heritage-itinerary-meta{display:block;margin-top:9px}.heritage-day{grid-template-columns:38px 1fr;gap:10px}.heritage-day-number{width:36px;height:36px}}
 </style>
 
 </head>
@@ -46,16 +64,19 @@
 <section class="section" id="journeys"><div class="head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Journeys worth<br>remembering.</h2></div><p>Explore a few ways to experience the island. Every itinerary can be tailored to your pace. Prices are provided after checking your dates, group size and supplier availability.</p></div>
 <div class="cards">
 <article class="trip"><div class="photo sigiriya"><span>Culture & Heritage</span></div><div class="tripbody"><small>5 DAYS · PRIVATE JOURNEY</small><h3>Island Heritage Trail</h3><p>Discover ancient cities, sacred places and the stories behind Sri Lanka's remarkable past.</p>
-<button class="itinerary-toggle" type="button" aria-expanded="false" aria-controls="heritage-itinerary" onclick="(function(b){var p=document.getElementById('heritage-itinerary');var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));p.hidden=open;b.textContent=open?'View Full Itinerary +':'Hide Itinerary −';})(this)">View Full Itinerary +</button>
-<div class="itinerary-panel" id="heritage-itinerary" hidden>
-  <h4>5-Day Island Heritage Trail</h4>
-  <div class="itinerary-day"><strong>Day 1 – Arrival & Dambulla</strong>Airport pickup, travel to Dambulla, visit Dambulla Cave Temple and relax.</div>
-  <div class="itinerary-day"><strong>Day 2 – Sigiriya & Polonnaruwa</strong>Visit Sigiriya Rock Fortress, then explore the ancient city of Polonnaruwa and its historic ruins.</div>
-  <div class="itinerary-day"><strong>Day 3 – Dambulla to Kandy</strong>Enjoy a scenic countryside drive, visit a spice garden and the Temple of the Sacred Tooth Relic. Optional cultural dance show.</div>
-  <div class="itinerary-day"><strong>Day 4 – Explore Kandy</strong>Visit Kandy Lake, Royal Botanical Gardens in Peradeniya, local markets and traditional craft shops.</div>
-  <div class="itinerary-day"><strong>Day 5 – Departure</strong>Breakfast and private transfer towards Colombo or the airport.</div>
-  <p><strong>Tour planning:</strong> Private vehicle and driver can be arranged. Accommodation, meals and entrance tickets are quoted separately or as optional extras.</p>
-  <a class="itinerary-quote" href="#contact">Request a quote for this journey ↗</a>
+<button class="heritage-itinerary-toggle" type="button" aria-expanded="false" aria-controls="heritage-itinerary" onclick="(function(b){var p=document.getElementById('heritage-itinerary');var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));p.hidden=open;b.innerHTML=open?'Explore the 5-Day Itinerary <span aria-hidden=true>＋</span>':'Close Itinerary <span aria-hidden=true>−</span>';})(this)">Explore the 5-Day Itinerary <span aria-hidden="true">＋</span></button>
+<div class="heritage-itinerary" id="heritage-itinerary" hidden>
+  <div class="heritage-itinerary-head">
+    <div><p class="heritage-itinerary-kicker">A journey through the island's past</p><h4 class="heritage-itinerary-title">Island Heritage Trail</h4></div>
+    <span class="heritage-itinerary-meta">5 Days · Private Journey</span>
+  </div>
+  <div class="heritage-day"><span class="heritage-day-number">01</span><div class="heritage-day-content"><h5>Arrival & Dambulla</h5><p>Meet your private driver at the airport and travel towards Dambulla. Visit the remarkable Dambulla Cave Temple before settling in for a relaxed evening.</p><div class="heritage-day-media"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Dambulla_Cave_temple.jpg?width=1200" alt="Dambulla Cave Temple, Sri Lanka" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Dambulla_Cave_temple.jpg" target="_blank" rel="noopener">Dambulla Cave Temple · photo source</a></figcaption></figure></div></div></div>
+  <div class="heritage-day"><span class="heritage-day-number">02</span><div class="heritage-day-content"><h5>Sigiriya & the Ancient Kingdom</h5><p>Discover the iconic Sigiriya Rock Fortress, then continue to Polonnaruwa to explore the fascinating remains of Sri Lanka's medieval royal capital.</p><div class="heritage-day-media"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sigiriya_Rock.jpg?width=1200" alt="Sigiriya Rock Fortress, Sri Lanka" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Sigiriya_Rock.jpg" target="_blank" rel="noopener">Sigiriya Rock · photo source</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Vatadage_Polonnaruwa.jpg?width=1000" alt="Polonnaruwa Vatadage ancient ruins" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Vatadage_Polonnaruwa.jpg" target="_blank" rel="noopener">Polonnaruwa Vatadage · photo source</a></figcaption></figure></div></div></div>
+  <div class="heritage-day"><span class="heritage-day-number">03</span><div class="heritage-day-content"><h5>Journey to Kandy</h5><p>Enjoy a scenic drive through the countryside. Stop at a spice garden and visit the revered Temple of the Sacred Tooth Relic. An evening cultural performance can be added.</p><div class="heritage-day-media"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Zahntempel_Kandy.jpg?width=1200" alt="Temple of the Sacred Tooth Relic in Kandy" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Zahntempel_Kandy.jpg" target="_blank" rel="noopener">Temple of the Tooth · photo source</a></figcaption></figure></div></div></div>
+  <div class="heritage-day"><span class="heritage-day-number">04</span><div class="heritage-day-content"><h5>The Charms of Kandy</h5><p>Take in the peaceful views of Kandy Lake, wander through the Royal Botanical Gardens in Peradeniya and explore local markets and traditional crafts.</p><div class="heritage-day-media"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Kandy_Lake_and_the_Temple_of_the_Sacred_Tooth_Relic%2C_Kandy.jpg?width=1200" alt="Kandy Lake and Temple of the Sacred Tooth Relic" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Kandy_Lake_and_the_Temple_of_the_Sacred_Tooth_Relic,_Kandy.jpg" target="_blank" rel="noopener">Kandy Lake · photo source</a></figcaption></figure><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Royal_Botanical_Gardens%2C_Peradeniya_-_panoramio_%281%29.jpg?width=1200" alt="Royal Botanical Gardens in Peradeniya" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:Royal_Botanical_Gardens,_Peradeniya_-_panoramio_(1).jpg" target="_blank" rel="noopener">Peradeniya Gardens · photo source</a></figcaption></figure></div></div></div>
+  <div class="heritage-day"><span class="heritage-day-number">05</span><div class="heritage-day-content"><h5>Farewell to Sri Lanka</h5><p>After breakfast, enjoy a private transfer towards Colombo or the airport, bringing your heritage journey to a close.</p><div class="heritage-day-media"><figure><img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_Colombo%27s_skyline_from_the_Lotus_Tower.jpg?width=1200" alt="Colombo skyline viewed from Lotus Tower" loading="lazy"><figcaption><a href="https://commons.wikimedia.org/wiki/File:A_view_of_Colombo%27s_skyline_from_the_Lotus_Tower.jpg" target="_blank" rel="noopener">Colombo skyline · photo source</a></figcaption></figure></div></div></div>
+  <div class="heritage-note"><strong>Thoughtfully arranged for you:</strong> Private transport and a driver can be arranged. Accommodation, meals and attraction entrance tickets are quoted separately or offered as optional extras. Final route and timings are confirmed around your travel dates.</div>
+  <a class="heritage-quote" href="#contact">Request a personalised quote ↗</a>
 </div>
 <a href="#contact">Request a quote ↗</a></div></article>
 <article class="trip"><div class="photo safari"><span>Wildlife & Nature</span></div><div class="tripbody"><small>7 DAYS · NATURE ESCAPE</small><h3>Wild Sri Lanka</h3><p>Look for elephants, explore lush landscapes and experience the island's extraordinary biodiversity.</p><a href="#contact">Request a quote ↗</a></div></article>
