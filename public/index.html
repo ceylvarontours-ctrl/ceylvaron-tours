@@ -22,6 +22,10 @@
 .whatsapp-contact-link svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px;font-size:12px}.whatsapp-float svg{width:21px;height:21px}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
+<style>
+.phone-field{margin:18px 0 24px}.phone-field>label{display:block;font-weight:700;margin-bottom:10px}.phone-input-wrap{width:100%}.phone-input-wrap .iti{width:100%}.phone-input-wrap input{width:100%;box-sizing:border-box}.phone-field small{display:block;margin-top:8px;opacity:.75}
+</style>
 </head>
 <body><div class="top">CURATED SRI LANKA JOURNEYS · LOCAL EXPERTS · MADE FOR YOU</div>
 <nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.png" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><a class="navbtn" href="/#contact">Plan My Trip</a></nav>
@@ -44,6 +48,15 @@ Chat on WhatsApp · +81 80-1030-6927</a></div>
   <input type="hidden" name="_template" value="table">
   <input type="hidden" name="_captcha" value="false">
   <div class="twocol"><label>Full name *<input name="name" required maxlength="120" placeholder="Your name"></label><label>Email address *<input name="email" type="email" required maxlength="180" placeholder="you@example.com"></label></div>
+
+  <div class="phone-field">
+    <label for="customer-phone">Phone number *</label>
+    <div class="phone-input-wrap">
+      <input id="customer-phone" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Enter your phone number" required>
+      <input type="hidden" name="phone" id="customer-phone-full">
+    </div>
+    <small>Select your country code, then enter your phone number.</small>
+  </div>
   <div class="twocol"><label>Country<input name="country" maxlength="100" placeholder="Where are you from?"></label><label>Preferred start date<input name="start_date" type="date"></label></div>
   <div class="twocol"><label>Trip duration<select name="duration"><option value="">Not sure yet</option><option>3</option><option>5</option><option>7</option><option>10</option><option>14</option><option>Custom</option></select></label><label>Number of travellers<select name="guests"><option>2</option><option>1</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option><option>9</option><option>10</option></select></label></div>
   <label>Preferred vehicle<select name="vehicle" required><option value="">Choose your vehicle</option><option>Private Sedan (1–3 travellers)</option><option>SUV / 4x4 (1–4 travellers)</option><option>KDH Van (4–8 travellers)</option><option>High Roof Van (8–12 travellers)</option><option>Mini Coach (13–20 travellers)</option><option>Please recommend the best vehicle</option></select></label>
@@ -55,4 +68,33 @@ Chat on WhatsApp · +81 80-1030-6927</a></div>
 <a class="whatsapp-float" href="https://wa.me/818010306927?text=Hello%20CEYLVARON%20TOURS%2C%20I%27m%20interested%20in%20planning%20a%20trip%20to%20Sri%20Lanka." target="_blank" rel="noopener" aria-label="Chat with CEYLVARON TOURS on WhatsApp">
 <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16.04 3C8.9 3 3.1 8.75 3.1 15.84c0 2.26.6 4.47 1.74 6.42L3 29l6.94-1.81a13.1 13.1 0 0 0 6.1 1.5h.01c7.13 0 12.94-5.76 12.94-12.85A12.78 12.78 0 0 0 16.04 3zm0 23.5h-.01a10.9 10.9 0 0 1-5.55-1.51l-.4-.24-4.12 1.08 1.1-4-.26-.41a10.64 10.64 0 0 1-1.66-5.58c0-5.94 4.89-10.77 10.9-10.77 2.91 0 5.65 1.12 7.7 3.16a10.63 10.63 0 0 1 3.2 7.61c0 5.94-4.89 10.77-10.9 10.77zm5.98-8.06c-.33-.16-1.94-.95-2.24-1.06-.3-.11-.52-.16-.74.16-.22.32-.85 1.06-1.04 1.28-.19.21-.38.24-.71.08-.33-.16-1.39-.51-2.65-1.62-.98-.86-1.64-1.92-1.83-2.25-.19-.32-.02-.5.14-.66.15-.14.33-.38.49-.57.16-.19.22-.32.33-.54.11-.21.06-.4-.03-.56-.08-.16-.74-1.76-1.02-2.41-.27-.63-.54-.54-.74-.55h-.63c-.22 0-.57.08-.87.4-.3.32-1.14 1.1-1.14 2.68s1.17 3.11 1.33 3.32c.16.21 2.3 3.47 5.57 4.86.78.33 1.39.53 1.86.68.78.24 1.49.21 2.05.13.63-.09 1.94-.79 2.21-1.55.27-.76.27-1.41.19-1.55-.08-.14-.3-.22-.63-.38z"/></svg>
 <span>WhatsApp</span></a>
+
+<script src="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/intlTelInput.min.js"></script>
+<script>
+(function(){
+  const phoneInput = document.getElementById('customer-phone');
+  const fullPhone = document.getElementById('customer-phone-full');
+  const enquiryForm = document.getElementById('enquiry');
+  if (!phoneInput || !fullPhone || !enquiryForm || !window.intlTelInput) return;
+  const iti = window.intlTelInput(phoneInput, {
+    initialCountry: 'jp',
+    separateDialCode: true,
+    nationalMode: true,
+    loadUtils: () => import('https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/js/utils.js')
+  });
+  enquiryForm.addEventListener('submit', function(event){
+    if (!phoneInput.value.trim() || !iti.isValidNumber()) {
+      event.preventDefault();
+      phoneInput.setCustomValidity('Please enter a valid phone number for the selected country.');
+      phoneInput.reportValidity();
+      return;
+    }
+    phoneInput.setCustomValidity('');
+    fullPhone.value = iti.getNumber();
+  });
+  phoneInput.addEventListener('input', function(){ phoneInput.setCustomValidity(''); });
+  phoneInput.addEventListener('countrychange', function(){ phoneInput.setCustomValidity(''); });
+})();
+</script>
+
 </body></html>
