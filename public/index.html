@@ -48,22 +48,29 @@
 
 .heritage-day{grid-template-columns:48px minmax(0,1fr);align-items:start}
 .heritage-day-content{min-width:0}
-.heritage-day-media{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:12px 0 2px}
+.heritage-day-media{display:grid;grid-template-columns:1fr;gap:18px;margin:16px 0 4px}
 .heritage-day-media figure{margin:0;min-width:0}
-.heritage-day-media img{display:block;width:100%;height:150px;object-fit:cover;border-radius:3px;background:#e8e5dc}
+.heritage-day-media img{display:block;width:100%;height:auto;max-height:none;object-fit:contain;border-radius:4px;background:#e8e5dc}
 .heritage-day-media figcaption{margin-top:5px;color:#87918a;font:400 10px/1.45 'DM Sans',sans-serif}
 .heritage-day-media a{color:inherit;text-decoration:underline;text-underline-offset:2px}
-@media(max-width:520px){.heritage-day-media{grid-template-columns:1fr 1fr}.heritage-day-media img{height:118px}}
+@media(max-width:520px){.heritage-day-media{grid-template-columns:1fr}.heritage-day-media img{height:auto;max-height:none}}
 @media(max-width:520px){.heritage-itinerary-head{display:block}.heritage-itinerary-meta{display:block;margin-top:9px}.heritage-day{grid-template-columns:38px 1fr;gap:10px}.heritage-day-number{width:36px;height:36px}}
 </style>
 
+
+<style>
+/* Island Heritage Trail card image */
+.cards .trip .photo.sigiriya{position:relative;overflow:hidden}
+.cards .trip .photo.sigiriya img{display:block;width:100%;height:100%;min-height:220px;object-fit:cover}
+.cards .trip .photo.sigiriya span{position:absolute;left:16px;bottom:14px;z-index:1}
+</style>
 </head>
 <body><div class="top">CURATED SRI LANKA JOURNEYS · LOCAL EXPERTS · MADE FOR YOU</div>
 <nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.png" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><a class="navbtn" href="/#contact">Plan My Trip</a></nav>
 <header class="hero"><div class="hero-in"><p class="eyebrow">A LITTLE ISLAND. A WORLD OF WONDER.</p><h1>Find your own<br>way through Sri Lanka.</h1><p>Ancient kingdoms, wild landscapes and warm island hospitality. Discover the real Sri Lanka on a journey shaped around you.</p><a class="btn gold" href="#journeys">Explore our journeys ↗</a><div class="trust"><span>Local knowledge</span><span>Private journeys</span><span>Thoughtfully planned</span></div></div></header>
 <section class="section" id="journeys"><div class="head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Journeys worth<br>remembering.</h2></div><p>Explore a few ways to experience the island. Every itinerary can be tailored to your pace. Prices are provided after checking your dates, group size and supplier availability.</p></div>
 <div class="cards">
-<article class="trip"><div class="photo sigiriya"><span>Culture & Heritage</span></div><div class="tripbody"><small>5 DAYS · PRIVATE JOURNEY</small><h3>Island Heritage Trail</h3><p>Discover ancient cities, sacred places and the stories behind Sri Lanka's remarkable past.</p>
+<article class="trip"><div class="photo sigiriya"><img src="/island-heritage-trail.jpg" alt="Sigiriya Rock Fortress, Sri Lanka — Island Heritage Trail" loading="lazy"><span>Culture & Heritage</span></div><div class="tripbody"><small>5 DAYS · PRIVATE JOURNEY</small><h3>Island Heritage Trail</h3><p>Discover ancient cities, sacred places and the stories behind Sri Lanka's remarkable past.</p>
 <button class="heritage-itinerary-toggle" type="button" aria-expanded="false" aria-controls="heritage-itinerary" onclick="(function(b){var p=document.getElementById('heritage-itinerary');var open=b.getAttribute('aria-expanded')==='true';b.setAttribute('aria-expanded',String(!open));p.hidden=open;b.innerHTML=open?'Explore the 5-Day Itinerary <span aria-hidden=true>＋</span>':'Close Itinerary <span aria-hidden=true>−</span>';})(this)">Explore the 5-Day Itinerary <span aria-hidden="true">＋</span></button>
 <div class="heritage-itinerary" id="heritage-itinerary" hidden>
   <div class="heritage-itinerary-head">
