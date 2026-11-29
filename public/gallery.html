@@ -96,8 +96,14 @@
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 5" hidden><img src="/tea-country-05.jpg" alt="Tea country landscape 5, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Tea Trails</small><strong>Tea Country</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 6" hidden><img src="/tea-country-06.jpg" alt="Tea country landscape 6, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Hill Country</small><strong>Tea Country</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 7" hidden><img src="/tea-country-07.jpg" alt="Tea country landscape 7, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Scenic Highlands</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="wildlife" data-title="Wildlife Safari 1" hidden><img src="/wildlife-safari-01.jpg" alt="Sri Lankan Wildlife, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Sri Lankan Wildlife</small><strong>Wildlife Safari</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="wildlife" data-title="Wildlife Safari 2" hidden><img src="/wildlife-safari-02.jpg" alt="Elephant Country, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Elephant Country</small><strong>Wildlife Safari</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="wildlife" data-title="Wildlife Safari 3" hidden><img src="/wildlife-safari-03.jpg" alt="Safari Encounters, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Safari Encounters</small><strong>Wildlife Safari</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="wildlife" data-title="Wildlife Safari 4" hidden><img src="/wildlife-safari-04.jpg" alt="Wild Landscapes, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Wild Landscapes</small><strong>Wildlife Safari</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="wildlife" data-title="Wildlife Safari 5" hidden><img src="/wildlife-safari-05.jpg" alt="Nature & Wildlife, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Nature & Wildlife</small><strong>Wildlife Safari</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="wildlife" data-title="Wildlife Safari 6" hidden><img src="/wildlife-safari-06.jpg" alt="Sri Lankan Safari, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Sri Lankan Safari</small><strong>Wildlife Safari</strong></div></article>
 
-<article class="gallery-card" data-category="experiences" data-title="Wildlife Safari"><img src="/tour-1.jpg" alt="Wildlife safari experience in Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Wildlife & Nature</small><strong>Wildlife Safari</strong></div></article>
+<article class="gallery-card" data-category="experiences" data-title="Wildlife Safari" data-folder="wildlife"><img src="/wildlife-safari-01.jpg" alt="Wildlife safari experience in Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Wildlife & Nature · 6 photos</small><strong>Wildlife Safari</strong></div></article>
 <article class="gallery-card" data-category="experiences" data-title="Elephant Experience"><img src="/tour-2.jpg" alt="Elephant experience in Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Wildlife & Nature</small><strong>Elephant Experience</strong></div></article>
 <article class="gallery-card" data-category="experiences" data-title="Kandy Culture"><img src="/tour-3.jpg" alt="Cultural experience in Kandy, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage</small><strong>Kandy Culture</strong></div></article>
 <article class="gallery-card" data-category="experiences" data-title="Southern Beaches"><img src="/tour-4.jpg" alt="Beach experience on Sri Lanka southern coast" loading="lazy"><div class="gallery-caption"><small>Coast & Relaxation</small><strong>Southern Beaches</strong></div></article>
@@ -127,7 +133,7 @@ function showMainGallery(filter='all'){
 }
 function openFolder(name){
  activeFolder=name;document.getElementById('galleryIntro').style.display='none';document.getElementById('galleryFilters').style.display='none';
- folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':(name==='tea'?'Tea Country':'Sigiriya');folderHeading.classList.add('visible');
+ folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':(name==='tea'?'Tea Country':(name==='wildlife'?'Wildlife Safari':'Sigiriya'));folderHeading.classList.add('visible');
  let visible=0;cards.forEach(card=>{const show=card.dataset.folderPhoto===name;card.hidden=!show;if(show)visible++;});
  empty.style.display=visible?'none':'block';
 }
