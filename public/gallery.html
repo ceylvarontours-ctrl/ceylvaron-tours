@@ -67,17 +67,27 @@
 <button class="gallery-filter" data-filter="experiences" type="button">Experiences</button>
 </div>
 <button class="folder-back" id="folderBack" type="button">← Back to all destinations</button>
-<h2 class="folder-heading" id="folderHeading">Galle Coastline</h2>
+<h2 class="folder-heading" id="folderHeading"></h2>
 <div class="gallery-grid" id="galleryGrid">
 <article class="gallery-card" data-category="destinations" data-title="Sigiriya"><img src="/destination-1.jpg" alt="Sigiriya Rock, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage</small><strong>Sigiriya</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Hill Country"><img src="/destination-2.jpg" alt="Sri Lanka hill country landscape" loading="lazy"><div class="gallery-caption"><small>Mountains & Railways</small><strong>Hill Country</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Ella"><img src="/destination-3.jpg" alt="Ella and scenic railway landscapes" loading="lazy"><div class="gallery-caption"><small>Highland Escape</small><strong>Ella</strong></div></article>
-<article class="gallery-card" data-category="destinations" data-title="Tea Country"><img src="/destination-4.jpg" alt="Sri Lanka tea country" loading="lazy"><div class="gallery-caption"><small>Green Landscapes</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card" data-category="destinations" data-title="Tea Country" data-folder="tea"><img src="/tea-country-01.jpg" alt="Sri Lanka tea country" loading="lazy"><div class="gallery-caption"><small>Green Landscapes · 7 photos</small><strong>Tea Country</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Southern Coast"><img src="/destination-5.jpg" alt="Sri Lanka southern coastline" loading="lazy"><div class="gallery-caption"><small>Coast & Relaxation</small><strong>Southern Coast</strong></div></article>
 <article class="gallery-card" data-category="destinations" data-title="Galle" data-folder="galle"><img src="/destination-6.jpg" alt="Galle Fort and lighthouse" loading="lazy"><div class="gallery-caption"><small>Heritage by the Sea · 3 photos</small><strong>Galle</strong></div></article>
+
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 1" hidden><img src="/galle-coastline-01.jpg" alt="Galle coastline, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Southern Coast</small><strong>Galle Coastline</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 2" hidden><img src="/galle-coastline-02.jpg" alt="Galle coastal scenery, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Ocean Views</small><strong>Galle Coastline</strong></div></article>
 <article class="gallery-card folder-photo" data-folder-photo="galle" data-title="Galle Coastline 3" hidden><img src="/galle-coastline-03.jpg" alt="Galle seaside landscape, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Coastal Beauty</small><strong>Galle Coastline</strong></div></article>
+
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 1" hidden><img src="/tea-country-01.jpg" alt="Tea country landscape 1, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Tea Plantations</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 2" hidden><img src="/tea-country-02.jpg" alt="Tea country landscape 2, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Highland Views</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 3" hidden><img src="/tea-country-03.jpg" alt="Tea country landscape 3, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Green Landscapes</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 4" hidden><img src="/tea-country-04.jpg" alt="Tea country landscape 4, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Mountain Scenery</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 5" hidden><img src="/tea-country-05.jpg" alt="Tea country landscape 5, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Tea Trails</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 6" hidden><img src="/tea-country-06.jpg" alt="Tea country landscape 6, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Hill Country</small><strong>Tea Country</strong></div></article>
+<article class="gallery-card folder-photo" data-folder-photo="tea" data-title="Tea Country 7" hidden><img src="/tea-country-07.jpg" alt="Tea country landscape 7, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Scenic Highlands</small><strong>Tea Country</strong></div></article>
+
 <article class="gallery-card" data-category="experiences" data-title="Wildlife Safari"><img src="/tour-1.jpg" alt="Wildlife safari experience in Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Wildlife & Nature</small><strong>Wildlife Safari</strong></div></article>
 <article class="gallery-card" data-category="experiences" data-title="Elephant Experience"><img src="/tour-2.jpg" alt="Elephant experience in Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Wildlife & Nature</small><strong>Elephant Experience</strong></div></article>
 <article class="gallery-card" data-category="experiences" data-title="Kandy Culture"><img src="/tour-3.jpg" alt="Cultural experience in Kandy, Sri Lanka" loading="lazy"><div class="gallery-caption"><small>Culture & Heritage</small><strong>Kandy Culture</strong></div></article>
@@ -93,64 +103,32 @@
 </div>
 <footer class="footer"><div><a class="brand light" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.png" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><p>Thoughtfully planned private journeys and experiences across Sri Lanka.</p></div><div class="footlinks"><a href="/#journeys">Journeys</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Photo Gallery</a><a href="/#contact">Contact</a></div><div class="copy">© 2026 CEYLVARON TOURS</div></footer>
 <script>
-const filters=[...document.querySelectorAll('.gallery-filter')];
-const cards=[...document.querySelectorAll('.gallery-card')];
-const empty=document.getElementById('galleryEmpty');
-const folderBack=document.getElementById('folderBack');
-const folderHeading=document.getElementById('folderHeading');
+const filters=[...document.querySelectorAll('.gallery-filter')],cards=[...document.querySelectorAll('.gallery-card')],empty=document.getElementById('galleryEmpty');
+const folderBack=document.getElementById('folderBack'),folderHeading=document.getElementById('folderHeading');
 let activeFolder=null;
-
 function showMainGallery(filter='all'){
- activeFolder=null;
- folderBack.classList.remove('visible');
- folderHeading.classList.remove('visible');
+ activeFolder=null;folderBack.classList.remove('visible');folderHeading.classList.remove('visible');
  document.getElementById('galleryIntro').style.display='';
  document.getElementById('galleryFilters').style.display='';
  let visible=0;
- cards.forEach(card=>{
-  const isFolderPhoto=card.hasAttribute('data-folder-photo');
-  const show=!isFolderPhoto && (filter==='all'||card.dataset.category===filter);
-  card.hidden=!show;
-  if(show)visible++;
- });
+ cards.forEach(card=>{const isFolderPhoto=card.hasAttribute('data-folder-photo');const show=!isFolderPhoto&&(filter==='all'||card.dataset.category===filter);card.hidden=!show;if(show)visible++;});
  empty.style.display=visible?'none':'block';
 }
 function openFolder(name){
- activeFolder=name;
- document.getElementById('galleryIntro').style.display='none';
- document.getElementById('galleryFilters').style.display='none';
- folderBack.classList.add('visible');
- folderHeading.textContent=name==='galle'?'Galle Coastline':'Photo Collection';
- folderHeading.classList.add('visible');
- let visible=0;
- cards.forEach(card=>{
-  const show=card.dataset.folderPhoto===name;
-  card.hidden=!show;
-  if(show)visible++;
- });
+ activeFolder=name;document.getElementById('galleryIntro').style.display='none';document.getElementById('galleryFilters').style.display='none';
+ folderBack.classList.add('visible');folderHeading.textContent=name==='galle'?'Galle Coastline':'Tea Country';folderHeading.classList.add('visible');
+ let visible=0;cards.forEach(card=>{const show=card.dataset.folderPhoto===name;card.hidden=!show;if(show)visible++;});
  empty.style.display=visible?'none':'block';
 }
-filters.forEach(btn=>btn.addEventListener('click',()=>{
- filters.forEach(b=>b.classList.toggle('active',b===btn));
- showMainGallery(btn.dataset.filter);
-}));
-folderBack.addEventListener('click',()=>{
- const active=document.querySelector('.gallery-filter.active');
- showMainGallery(active?active.dataset.filter:'all');
-});
-const lightbox=document.getElementById('lightbox');
-const lbImage=document.getElementById('lightboxImage');
-const lbCaption=document.getElementById('lightboxCaption');
+filters.forEach(btn=>btn.addEventListener('click',()=>{filters.forEach(b=>b.classList.toggle('active',b===btn));showMainGallery(btn.dataset.filter);}));
+folderBack.addEventListener('click',()=>{const active=document.querySelector('.gallery-filter.active');showMainGallery(active?active.dataset.filter:'all');});
+const lightbox=document.getElementById('lightbox'),lbImage=document.getElementById('lightboxImage'),lbCaption=document.getElementById('lightboxCaption');
 cards.forEach(card=>card.addEventListener('click',()=>{
  if(card.hidden)return;
  if(card.dataset.folder){openFolder(card.dataset.folder);return;}
- if(card.hasAttribute('data-folder-photo') && !activeFolder)return;
- const img=card.querySelector('img');
- lbImage.src=img.src;
- lbImage.alt=img.alt;
- lbCaption.textContent=card.dataset.title;
- lightbox.classList.add('open');
- document.body.style.overflow='hidden';
+ if(card.hasAttribute('data-folder-photo')&&!activeFolder)return;
+ const img=card.querySelector('img');lbImage.src=img.src;lbImage.alt=img.alt;lbCaption.textContent=card.dataset.title;
+ lightbox.classList.add('open');document.body.style.overflow='hidden';
 }));
 function closeLightbox(){lightbox.classList.remove('open');document.body.style.overflow='';lbImage.src='';}
 document.getElementById('lightboxClose').addEventListener('click',closeLightbox);
