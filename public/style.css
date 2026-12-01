@@ -35,3 +35,25 @@
 @media(max-width:600px){
   .footer{background-position:center,62% center;padding:48px 6% 24px}
 }
+
+
+/* CEYLVARON TOURS — premium Sri Lankan tea-country contact background */
+.contact{
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background-color:#082c25;
+  background-image:
+    linear-gradient(90deg,rgba(4,31,26,.93) 0%,rgba(4,31,26,.82) 42%,rgba(4,31,26,.55) 72%,rgba(4,31,26,.62) 100%),
+    url('/contact-premium-bg.png');
+  background-position:center,center 52%;
+  background-size:cover;
+  background-repeat:no-repeat;
+}
+.contactintro{position:relative;z-index:1}
+.contact .form{position:relative;z-index:1;box-shadow:0 18px 50px rgba(0,0,0,.18)}
+.contact .eyebrow{color:#d8b875}
+.contact h2{color:#fff}
+@media(max-width:800px){
+  .contact{background-position:center,58% center}
+}
