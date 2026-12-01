@@ -115,6 +115,13 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 .review-form label{display:block;margin:0 0 7px;color:#173a35;font:700 11px 'Manrope',sans-serif;letter-spacing:.4px}
 .review-form input,.review-form select,.review-form textarea{width:100%;box-sizing:border-box;margin:0 0 17px;padding:13px 14px;border:1px solid #dddcd4;border-radius:2px;background:#fff;color:#263b36;font:400 13px 'Manrope',sans-serif}
 .review-form textarea{min-height:125px;resize:vertical}
+.star-rating{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:5px;margin:2px 0 18px}
+.star-rating .star-option{display:inline-flex;align-items:center;justify-content:center;margin:0;cursor:pointer;color:#c9c8c1;font:400 34px/1 Arial,sans-serif;letter-spacing:0;transition:color .15s,transform .15s}
+.star-rating .star-option input{position:absolute;opacity:0;width:1px;height:1px;margin:0;pointer-events:none}
+.star-rating .star-option span{display:block;padding:0 2px}
+.star-rating .star-option:has(input:checked),.star-rating .star-option:has(input:checked)~.star-option{color:#c49a43}
+.star-rating .star-option:hover,.star-rating .star-option:hover~.star-option{color:#d6ad5d}
+.star-rating .star-option:focus-within{outline:2px solid #c49a43;outline-offset:3px;border-radius:3px}
 .review-form button{width:100%;padding:15px 18px;border:0;background:#173a35;color:#fff;font:700 11px 'Manrope',sans-serif;letter-spacing:1.2px;text-transform:uppercase;cursor:pointer}
 .review-form button:hover{background:#24574d}
 .review-small{margin:13px 0 0;color:#89918b;font:400 10px/1.6 'Manrope',sans-serif}
@@ -156,7 +163,14 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
     <label for="review-name">Your name</label><input id="review-name" name="Customer name" type="text" autocomplete="name" placeholder="Your name" required>
     <label for="review-country">Your country</label><input id="review-country" name="Country" type="text" autocomplete="country-name" placeholder="Where are you from?">
     <label for="review-tour">Which tour did you experience?</label><select id="review-tour" name="Tour experienced" required><option value="" selected disabled>Select a tour</option><option>Island Heritage Trail</option><option>Wild Sri Lanka</option><option>Coast to Highlands</option><option>Customised journey</option></select>
-    <label for="review-rating">Your rating</label><select id="review-rating" name="Rating" required><option value="" selected disabled>Select your rating</option><option>5 – Excellent</option><option>4 – Very good</option><option>3 – Good</option><option>2 – Fair</option><option>1 – Poor</option></select>
+    <label id="review-rating-label">Your rating</label>
+    <div class="star-rating" role="radiogroup" aria-labelledby="review-rating-label" aria-label="Choose a star rating">
+      <label class="star-option" title="5 stars"><input type="radio" name="Rating" value="5 stars" required aria-label="5 stars"><span aria-hidden="true">★</span></label>
+      <label class="star-option" title="4 stars"><input type="radio" name="Rating" value="4 stars" required aria-label="4 stars"><span aria-hidden="true">★</span></label>
+      <label class="star-option" title="3 stars"><input type="radio" name="Rating" value="3 stars" required aria-label="3 stars"><span aria-hidden="true">★</span></label>
+      <label class="star-option" title="2 stars"><input type="radio" name="Rating" value="2 stars" required aria-label="2 stars"><span aria-hidden="true">★</span></label>
+      <label class="star-option" title="1 star"><input type="radio" name="Rating" value="1 star" required aria-label="1 star"><span aria-hidden="true">★</span></label>
+    </div>
     <label for="review-message">Your experience</label><textarea id="review-message" name="Customer review" placeholder="Tell us what you enjoyed about your journey..." required></textarea>
     <label style="display:flex;gap:10px;align-items:flex-start;font-weight:500;letter-spacing:0"><input type="checkbox" name="Permission to publish review" value="Yes, I give permission for CEYLVARON TOURS to publish my review with my first name and country." required style="width:auto;margin:2px 0 0">I give permission for CEYLVARON TOURS to publish my review with my first name and country.</label>
     <button type="submit">Submit your review</button>
