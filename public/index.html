@@ -212,12 +212,15 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 .ceyl-real-map-note{padding-top:9px;color:#6e7e72;font:500 9px 'Manrope',sans-serif}
 .ceyl-map-number{background:#143d32;border:2px solid #f2dca9;border-radius:50%;color:white;text-align:center;font:700 11px/26px 'Manrope',sans-serif;width:30px;height:30px;box-shadow:0 2px 8px #0005}
 @media(max-width:600px){.ceyl-real-map-card{padding:10px}.ceyl-real-map{height:330px}.ceyl-real-map-head h4{font-size:1.2rem}}
+.ceyl-flag-img{display:block;width:100%;height:100%;object-fit:contain;border-radius:2px;}
 </style><style id="ceylvaron-flag-animation">
 .ceyl-sri-lanka-flag{
+  overflow:visible;
+
   display:inline-flex;align-items:center;justify-content:center;
   flex:0 0 auto;width:118px;height:46px;margin:0 8px;
-  font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
-  font-size:44px;line-height:1;
+  font-family:Arial,sans-serif;
+  font-size:0;line-height:1;
   transform-origin:left center;
   filter:drop-shadow(0 4px 5px rgba(0,0,0,.28));
   animation:ceyl-flag-wave 2.8s ease-in-out infinite;
@@ -228,7 +231,7 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
   50%{transform:perspective(90px) rotateY(17deg) rotateZ(2deg) skewY(2deg);filter:drop-shadow(0 6px 7px rgba(0,0,0,.34))}
 }
 @media(max-width:760px){
-  .ceyl-sri-lanka-flag{width:76px;height:38px;margin:0 3px;font-size:36px}
+  .ceyl-sri-lanka-flag{width:76px;height:38px;margin:0 3px;font-size:0}
 }
 @media(prefers-reduced-motion:reduce){
   .ceyl-sri-lanka-flag{animation:none}
@@ -291,7 +294,7 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
   .nav .brand{grid-column:1!important;grid-row:1 / span 2!important;align-self:center!important;min-width:0!important}
   .nav .brand img{width:clamp(112px,36vw,138px)!important;max-width:100%!important;max-height:94px!important;height:auto!important;object-fit:contain!important}
   .nav .links{display:none!important}
-  .nav .ceyl-sri-lanka-flag{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:center!important;width:42px!important;height:27px!important;margin:0!important;font-size:27px!important}
+  .nav .ceyl-sri-lanka-flag{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:center!important;width:42px!important;height:27px!important;margin:0!important;font-size:0!important}
   .nav .nav-time-cta{grid-column:2!important;grid-row:2!important;justify-self:end!important;align-self:center!important;margin:0!important;gap:4px!important}
   .nav:not(:has(.ceyl-sri-lanka-flag)) .nav-time-cta{grid-row:1 / span 2!important}
   .ct-live-clock{min-width:82px!important;padding:4px 6px!important;gap:1px!important}
@@ -304,7 +307,7 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 
 </head>
 <body><div class="top" aria-label="Curated Sri Lanka journeys, local experts, made for you"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span></div></div>
-<nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.PNG" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#reviews">Guest Reviews</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><span class="ceyl-sri-lanka-flag" role="img" aria-label="Sri Lankan national flag">🇱🇰</span><div class="nav-time-cta"><div class="ct-live-clock" id="ct-live-clock" aria-label="Live local date and time"><span class="ct-live-clock-date" id="ct-live-date">--</span><span class="ct-live-clock-time" id="ct-live-time">--:--:--</span><span class="ct-live-clock-label">YOUR LOCAL TIME</span></div>
+<nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.PNG" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#reviews">Guest Reviews</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><span class="ceyl-sri-lanka-flag" role="img" aria-label="Sri Lankan national flag"><img class="ceyl-flag-img" src="https://flagcdn.com/w160/lk.png" alt="Sri Lankan national flag" width="80" height="40" loading="eager" decoding="async"></span><div class="nav-time-cta"><div class="ct-live-clock" id="ct-live-clock" aria-label="Live local date and time"><span class="ct-live-clock-date" id="ct-live-date">--</span><span class="ct-live-clock-time" id="ct-live-time">--:--:--</span><span class="ct-live-clock-label">YOUR LOCAL TIME</span></div>
 <a class="navbtn" href="/#contact">Plan My Trip</a></div></nav>
 <header class="hero"><div class="hero-in"><p class="eyebrow">A LITTLE ISLAND. A WORLD OF WONDER.</p><h1>Find your own<br>way through Sri Lanka.</h1><p>Ancient kingdoms, wild landscapes and warm island hospitality. Discover the real Sri Lanka on a journey shaped around you.</p><a class="btn gold" href="#journeys">Explore our journeys</a><div class="trust"><span>Local knowledge</span><span>Private journeys</span><span>Thoughtfully planned</span></div></div></header>
 <section class="section" id="journeys"><div class="head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Journeys worth<br>remembering.</h2></div><p>Explore a few ways to experience the island. Every itinerary can be tailored to your pace. Prices are provided after checking your dates, group size and supplier availability.</p></div>
@@ -799,7 +802,7 @@ Highly recommended for anyone who wants to experience the beauty of Sri Lanka. D
 
 The entire journey was enjoyable, and I loved discovering the different sides of this beautiful island. Sri Lanka truly has so much to offer, and this tour made it possible to experience its beauty in one amazing journey.
 
-A wonderful experience that I will always remember. Highly recommended for anyone who wants to explore the best of Sri Lanka! 🇱🇰`
+A wonderful experience that I will always remember. Highly recommended for anyone who wants to explore the best of Sri Lanka! <img class="ceyl-flag-img" src="https://flagcdn.com/w160/lk.png" alt="Sri Lankan national flag" width="80" height="40" loading="eager" decoding="async">`
     }
   ];
   const container = document.getElementById('approved-reviews');
