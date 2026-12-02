@@ -100,3 +100,6 @@ td select{background:#f8f8f4!important;color:#172a27!important}
 .all-island-inclusions ul{margin:0 0 22px;padding-left:20px;color:#d6e0d9;font:400 13px/1.9 'Manrope',sans-serif}
 .all-island-inclusions li::marker{color:#d9b878}
 .all-island-inclusions .all-island-note{margin:4px 0 0;padding:14px 16px;border-left:2px solid #c9a86a;background:rgba(4,22,18,.5);color:#c8d4cc;font:400 12px/1.8 'Manrope',sans-serif}
+
+/* All-Island 16-day tour selection */
+.all-island-select{margin:14px 0 8px;display:inline-block;text-decoration:none}
