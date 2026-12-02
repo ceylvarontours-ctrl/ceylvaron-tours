@@ -173,6 +173,32 @@
 .nav-time-cta .navbtn{white-space:nowrap}
 @media(max-width:760px){.ct-live-clock{min-width:84px;padding:6px 7px;gap:2px}.ct-live-clock-date{font-size:7px;letter-spacing:.45px}.ct-live-clock-time{font-size:15px;letter-spacing:.7px}.ct-live-clock-label{font-size:6px;letter-spacing:1px}.nav{flex-wrap:wrap!important}.nav .ceyl-sri-lanka-flag{order:3}.nav .nav-time-cta{order:4;margin-left:auto}}
 </style>
+
+<style id="ceylvaron-compact-mobile-header">
+/* Compact mobile header: keep logo, flag, local clock and CTA in a short two-column layout */
+@media (max-width:760px){
+  .nav{
+    display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;
+    grid-template-rows:auto auto!important;align-items:center!important;
+    justify-content:initial!important;column-gap:8px!important;row-gap:5px!important;
+    width:100%!important;height:auto!important;min-height:0!important;
+    padding:10px 5%!important;box-sizing:border-box!important;
+    flex-wrap:initial!important;
+  }
+  .nav .brand{grid-column:1!important;grid-row:1 / span 2!important;align-self:center!important;min-width:0!important}
+  .nav .brand img{width:clamp(112px,36vw,138px)!important;max-width:100%!important;max-height:94px!important;height:auto!important;object-fit:contain!important}
+  .nav .links{display:none!important}
+  .nav .ceyl-sri-lanka-flag{grid-column:2!important;grid-row:1!important;justify-self:end!important;align-self:center!important;width:42px!important;height:27px!important;margin:0!important;font-size:27px!important}
+  .nav .nav-time-cta{grid-column:2!important;grid-row:2!important;justify-self:end!important;align-self:center!important;margin:0!important;gap:4px!important}
+  .nav:not(:has(.ceyl-sri-lanka-flag)) .nav-time-cta{grid-row:1 / span 2!important}
+  .ct-live-clock{min-width:82px!important;padding:4px 6px!important;gap:1px!important}
+  .ct-live-clock-date{font-size:7px!important;letter-spacing:.35px!important}
+  .ct-live-clock-time{font-size:14px!important;letter-spacing:.5px!important;line-height:1.05!important}
+  .ct-live-clock-label{font-size:5.5px!important;letter-spacing:.8px!important}
+  .nav .navbtn{padding:8px 11px!important;font-size:9px!important;letter-spacing:1px!important;line-height:1.2!important;white-space:nowrap!important}
+}
+</style>
+
 </head>
 <body>
 <div class="top" aria-label="Curated Sri Lanka journeys, local experts, made for you"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span></div></div>
