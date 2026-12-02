@@ -10,52 +10,72 @@
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px;font-size:12px}.whatsapp-float svg{width:21px;height:21px}}
 
 
-
-/* CEYLVARON TOURS — premium cinematic footer background */
-.footer{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background-color:#062720;
-  background-image:
-    linear-gradient(90deg,rgba(4,31,26,.94) 0%,rgba(4,31,26,.82) 48%,rgba(4,31,26,.48) 100%),
-    url('/footer-luxury-bg.png');
-  background-position:center,center 55%;
-  background-size:cover;
-  background-repeat:no-repeat;
-  border-top:1px solid rgba(201,168,106,.42);
-  padding:62px 7% 26px;
+/* CEYLVARON TOURS — shared dark emerald glass surfaces */
+:root{
+  --green:#1d5a4b;
+  --deep:#071f1b;
+  --cream:#0b2923;
+  --ink:#f1eee5;
+  --muted:#c1cec6;
 }
-.footer .brand img{filter:drop-shadow(0 5px 14px rgba(0,0,0,.25))}
-.footer>div:first-child>p{color:#e0e6df;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.footer .footlinks{color:#f0eee5}
-.footer .footlinks a{transition:color .2s ease}
-.footer .footlinks a:hover{color:#d8b875}
-.footer .copy{border-top:1px solid rgba(222,194,137,.35);color:#d1d8d0}
-@media(max-width:600px){
-  .footer{background-position:center,62% center;padding:48px 6% 24px}
+html,body{background:#071f1b!important;color:#f1eee5}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(36,105,84,.28),transparent 42%),
+    linear-gradient(145deg,#061b17 0%,#0a2a23 48%,#071f1b 100%)!important;
+  background-attachment:fixed!important;
 }
-
-
-/* CEYLVARON TOURS — premium Sri Lankan tea-country contact background */
-.contact{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background-color:#082c25;
-  background-image:
-    linear-gradient(90deg,rgba(4,31,26,.93) 0%,rgba(4,31,26,.82) 42%,rgba(4,31,26,.55) 72%,rgba(4,31,26,.62) 100%),
-    url('/contact-premium-bg.png');
-  background-position:center,center 52%;
-  background-size:cover;
-  background-repeat:no-repeat;
+.section,.gallery-wrap,.admin-bg,.admin-main{
+  background:rgba(8,34,28,.72)!important;
+  color:#f1eee5!important;
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
 }
-.contactintro{position:relative;z-index:1}
-.contact .form{position:relative;z-index:1;background:rgba(5,30,26,.16);color:#fff;border:1px solid rgba(214,184,117,.38);box-shadow:0 14px 42px rgba(0,0,0,.10);backdrop-filter:blur(1.5px);-webkit-backdrop-filter:blur(1.5px)}
-.contact .form label{color:#f4f1e8}
-.contact .form input,.contact .form select,.contact .form textarea{background:rgba(255,255,255,.96);color:#172a27}
-.contact .eyebrow{color:#d8b875}
-.contact h2{color:#fff}
-@media(max-width:800px){
-  .contact{background-position:center,58% center}
+.band,.contact{
+  background:rgba(5,27,23,.82)!important;
+  color:#f1eee5!important;
+  -webkit-backdrop-filter:blur(20px) saturate(130%);
+  backdrop-filter:blur(20px) saturate(130%);
 }
+.trip,.panel,.tablewrap,.form{
+  background:rgba(20,57,48,.76)!important;
+  color:#f1eee5!important;
+  border:1px solid rgba(220,190,130,.24)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+}
+.tripbody p,.head>p,.bandcopy>p:not(.eyebrow),.steps p,
+.features small,.muted,.gallery-intro p{
+  color:#c3d0c9!important;
+}
+.tripbody small,.tripbody a,.gallery-back{color:#e0c58e!important}
+.tripbody a,.features div,.copy,.adminbar{border-color:rgba(224,197,142,.24)!important}
+.photo span,.mini,.gallery-filter,.folder-back{
+  background:rgba(9,38,31,.9)!important;
+  color:#f3ead8!important;
+  border:1px solid rgba(224,197,142,.35)!important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.gallery-intro h2,.folder-heading{color:#f1eee5!important}
+.gallery-card{
+  background:rgba(20,57,48,.72)!important;
+  border:1px solid rgba(224,197,142,.22)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.24)!important;
+}
+.gallery-filter.active,.gallery-filter:hover{
+  background:rgba(191,151,83,.9)!important;color:#102d25!important;
+  border-color:#d8b779!important;
+}
+.form label,.login label{color:#f0e8d9!important}
+.form input,.form select,.form textarea,.login input{
+  background:rgba(248,248,244,.97)!important;color:#172a27!important;
+  border:1px solid rgba(224,197,142,.42)!important;
+}
+.tablewrap{overflow:auto}
+th{background:rgba(7,31,27,.96)!important;color:#f1eee5!important}
+td{color:#e5ece7!important;border-color:rgba(224,197,142,.18)!important}
+td select{background:#f8f8f4!important;color:#172a27!important}
+.footer{background:rgba(3,18,15,.96)!important;color:#e8eee9!important}
+.footer>div:first-child>p,.footlinks{color:#c8d4cd!important}
