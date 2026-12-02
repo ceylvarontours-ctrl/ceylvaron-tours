@@ -241,9 +241,9 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 .approved-reviews-heading .eyebrow{color:#a17d3e;font-size:10px;letter-spacing:2px;font-weight:800}
 .approved-reviews-heading h3{margin:8px 0 8px;color:#173a35;font:600 clamp(2rem,4vw,2.8rem)/1.05 'Cormorant Garamond',serif}
 .approved-reviews-heading>p:last-child{color:#68756f;font:400 13px/1.8 'Manrope',sans-serif}
-.approved-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.approved-reviews-grid{display:flex;gap:18px;overflow-x:auto;overflow-y:hidden;padding:8px 3px 22px;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c6a15e #eee9df;touch-action:pan-x pan-y}
 .approved-review-card,.reviews-empty{background:#fff;border:1px solid #e6e1d6;padding:24px;box-shadow:0 10px 28px rgba(23,58,53,.045)}
-.approved-review-card{display:flex;flex-direction:column;min-height:210px}
+.approved-review-card{display:flex;flex:0 0 min(100%,520px);flex-direction:column;min-height:250px;scroll-snap-align:center;scroll-snap-stop:always;border-top:3px solid #c6a15e;border-radius:3px}
 .approved-review-stars,.reviews-empty-stars{color:#bd9650;letter-spacing:3px;font-size:17px}
 .approved-review-quote{margin:16px 0 22px;color:#53645d;font:400 13px/1.85 'Manrope',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
 .approved-review-meta{margin-top:auto;padding-top:14px;border-top:1px solid #eee9df;display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
@@ -252,7 +252,12 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 .reviews-empty{grid-column:1/-1;text-align:center;max-width:620px;margin:0 auto;padding:30px 24px}
 .reviews-empty h4{margin:12px 0 8px;color:#173a35;font:600 1.65rem 'Cormorant Garamond',serif}
 .reviews-empty p{margin:0;color:#68756f;font:400 12px/1.8 'Manrope',sans-serif}
-@media(max-width:760px){.approved-reviews-grid{grid-template-columns:1fr}.approved-review-card{min-height:0}.approved-reviews-wrap{margin-top:38px}}
+.review-carousel-controls{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px auto 0}
+.review-carousel-controls button{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;border:1px solid #c6a15e;border-radius:50%;background:#173a35;color:#f7edda;font:700 18px 'Manrope',sans-serif;cursor:pointer;transition:transform .2s,background .2s}
+.review-carousel-controls button:hover{background:#24574d;transform:translateY(-2px)}
+.review-carousel-controls button:focus-visible{outline:3px solid #c6a15e;outline-offset:3px}
+.review-carousel-count{min-width:54px;text-align:center;color:#7a827b;font:700 10px 'Manrope',sans-serif;letter-spacing:1px}
+@media(max-width:760px){.approved-review-card{flex-basis:88%;min-height:0}.approved-reviews-wrap{margin-top:38px}.approved-reviews-grid{gap:12px}}
 </style>
 
 </head>
@@ -551,7 +556,7 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 </div></section>
 
 <section class="section reviews-section" id="reviews"><div class="reviews-wrap">
-  <div class="reviews-copy"><p class="eyebrow">GUEST EXPERIENCES</p><h2>Your story matters<br>to us.</h2><p>Have you travelled with CEYLVARON TOURS? Share your experience and help future travellers plan their own Sri Lankan journey.</p><div class="review-promise">Every review is checked by our team before it is considered for display on this website. We only publish genuine guest feedback with permission.</div></div>
+  <div class="reviews-copy"><p class="eyebrow">GUEST EXPERIENCES</p><h2>Your story matters<br>to us.</h2><p>Have you travelled with CEYLVARON TOURS? Share your experience and help future travellers plan their own Sri Lankan journey.</p><div class="review-promise">Guest experiences shared with CEYLVARON TOURS help future travellers discover the island. Reviews shown here are genuine feedback shared by our guests.</div></div>
   <form class="review-form" action="https://formsubmit.co/ceylvarontours@gmail.com" method="POST">
     <input type="hidden" name="_url" value="https://ceylvarontours.com/#reviews">
     <input type="hidden" name="_subject" value="New CEYLVARON TOURS customer review">
@@ -596,6 +601,11 @@ Highly recommended for anyone who wants to experience the beauty of Sri Lanka. D
           <span class="approved-review-detail">Guest review</span>
         </div>
       </article>
+    </div>
+    <div class="review-carousel-controls" aria-label="Review carousel controls">
+      <button type="button" id="review-prev" aria-label="Previous review">‹</button>
+      <span class="review-carousel-count" id="review-count">01 / 01</span>
+      <button type="button" id="review-next" aria-label="Next review">›</button>
     </div>
   </div>
 </section>
@@ -717,9 +727,33 @@ document.addEventListener('click',function(e){
 </script>
 <script id="ceylvaron-approved-review-data">
 (function(){
-  // Add only genuine reviews after receiving permission to publish them.
-  // Example: {name:'First name', country:'Country', tour:'Tour name', rating:5, text:'Guest review'}
-  const publishedReviews = [];
+  // Genuine guest reviews supplied for publication.
+  const publishedReviews = [
+    {
+      name: 'Sugath Chaminda',
+      country: 'Sri Lanka',
+      tour: 'Wild Sri Lanka',
+      rating: 5,
+      text: `An Amazing Wild Sri Lanka Experience!
+
+I had an unforgettable experience with the Wild Sri Lanka Tour! Everything was well organized, and I truly enjoyed exploring the natural beauty and wildlife of Sri Lanka.
+
+The breathtaking landscapes, incredible wildlife, and overall experience made this journey very special. It was a wonderful opportunity to discover the wild side of Sri Lanka.
+
+Highly recommended for anyone who wants to experience the beauty of Sri Lanka. Definitely an adventure worth remembering!`
+    },
+    {
+      name: 'Alex J.',
+      country: 'Canada',
+      tour: 'All-Island Sri Lanka Discovery',
+      rating: 5,
+      text: `Exploring the beautiful island of Sri Lanka was an unforgettable experience! From stunning beaches and beautiful mountains to historic cities, cultural attractions, and breathtaking landscapes, every destination had something special to offer.
+
+The entire journey was enjoyable, and I loved discovering the different sides of this beautiful island. Sri Lanka truly has so much to offer, and this tour made it possible to experience its beauty in one amazing journey.
+
+A wonderful experience that I will always remember. Highly recommended for anyone who wants to explore the best of Sri Lanka! 🇱🇰`
+    }
+  ];
   const container = document.getElementById('approved-reviews');
   if (!container) return;
   if (!publishedReviews.length) return;
@@ -734,6 +768,35 @@ document.addEventListener('click',function(e){
     const detail=document.createElement('span'); detail.className='approved-review-detail'; detail.textContent=[review.tour,review.country].filter(Boolean).join(' · ');
     person.append(name,detail); meta.append(person); card.append(stars,quote,meta); container.append(card);
   });
+})();
+</script>
+
+
+<script id="ceylvaron-review-carousel-controls">
+(function(){
+  const track=document.getElementById('approved-reviews');
+  const prev=document.getElementById('review-prev');
+  const next=document.getElementById('review-next');
+  const count=document.getElementById('review-count');
+  if(!track||!prev||!next||!count)return;
+  function cards(){return Array.from(track.querySelectorAll('.approved-review-card'));}
+  function activeIndex(){
+    const items=cards(); if(!items.length)return 0;
+    const center=track.scrollLeft+track.clientWidth/2;
+    let best=0,dist=Infinity;
+    items.forEach((item,i)=>{const c=item.offsetLeft+item.offsetWidth/2;const d=Math.abs(c-center);if(d<dist){dist=d;best=i;}});
+    return best;
+  }
+  function update(){
+    const items=cards(); const i=activeIndex();
+    count.textContent=String(i+1).padStart(2,'0')+' / '+String(Math.max(1,items.length)).padStart(2,'0');
+    prev.disabled=items.length<2; next.disabled=items.length<2;
+    prev.style.opacity=items.length<2?'.45':'1';next.style.opacity=items.length<2?'.45':'1';
+  }
+  function move(direction){const items=cards();if(!items.length)return;const i=activeIndex();const target=(i+direction+items.length)%items.length;items[target].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});}
+  prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+  track.addEventListener('scroll',()=>{window.requestAnimationFrame(update);},{passive:true});
+  window.addEventListener('resize',update);update();
 })();
 </script>
 
