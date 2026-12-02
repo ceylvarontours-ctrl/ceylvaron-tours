@@ -7,6 +7,11 @@ const path = require("path");
 
 const app = express();
 const PORT = Number(process.env.PORT || 3000);
+
+// Render runs behind a proxy. Trust the proxy so secure session cookies
+// are correctly issued for HTTPS requests.
+app.set("trust proxy", 1);
+
 const db = new Database(path.join(__dirname, "data", "ceylvaron.db"));
 db.pragma("journal_mode = WAL");
 db.exec(`
@@ -27,61 +32,110 @@ const existingColumns = new Set(db.prepare('PRAGMA table_info(enquiries)').all()
 for (const [column, definition] of [['phone', "TEXT DEFAULT ''"], ['tour_package', "TEXT DEFAULT ''"], ['vehicle', "TEXT DEFAULT ''"]]) {
  if (!existingColumns.has(column)) db.exec(`ALTER TABLE enquiries ADD COLUMN ${column} ${definition}`);
 }
+
 app.use(helmet({ contentSecurityPolicy: false }));
 app.use(express.urlencoded({ extended: false, limit: "20kb" }));
 app.use(express.json({ limit: "20kb" }));
 app.use(session({
+ name: "ceylvaron.sid",
  secret: process.env.SESSION_SECRET || "development-only-change-me",
- resave: false, saveUninitialized: false,
- cookie: { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 8*60*60*1000 }
+ resave: false,
+ saveUninitialized: false,
+ cookie: {
+  httpOnly: true,
+  sameSite: "lax",
+  secure: process.env.NODE_ENV === "production",
+  maxAge: 8 * 60 * 60 * 1000
+ }
 }));
 app.use(express.static(path.join(__dirname, "public")));
 
 const clean = v => String(v || "").trim().slice(0, 1500);
-function adminOnly(req,res,next){ if(req.session && req.session.admin) return next(); return res.redirect("/admin/login"); }
+function adminOnly(req, res, next) {
+ if (req.session && req.session.admin) return next();
+ return res.redirect("/admin/login");
+}
 
-app.post("/api/enquiries", (req,res) => {
- const name=clean(req.body.name), email=clean(req.body.email), country=clean(req.body.country);
- const start_date=clean(req.body.start_date), duration=clean(req.body.duration);
- const guests=Math.max(1,Math.min(30,parseInt(req.body.guests,10)||2));
- const interest=clean(req.body.interest), message=clean(req.body.message);
- const phone=clean(req.body.phone), tour_package=clean(req.body.tour_package), vehicle=clean(req.body.vehicle);
- if(!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ok:false,message:"Please enter your name and a valid email address."});
- if(!phone) return res.status(400).json({ok:false,message:"Please enter your phone number."});
- const result=db.prepare(`INSERT INTO enquiries(name,email,country,start_date,duration,guests,interest,message,phone,tour_package,vehicle) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
- .run(name,email,country,start_date,duration,guests,interest,message,phone,tour_package,vehicle);
- res.json({ok:true,id:result.lastInsertRowid});
+app.post("/api/enquiries", (req, res) => {
+ const name = clean(req.body.name), email = clean(req.body.email), country = clean(req.body.country);
+ const start_date = clean(req.body.start_date), duration = clean(req.body.duration);
+ const guests = Math.max(1, Math.min(30, parseInt(req.body.guests, 10) || 2));
+ const interest = clean(req.body.interest), message = clean(req.body.message);
+ const phone = clean(req.body.phone), tour_package = clean(req.body.tour_package), vehicle = clean(req.body.vehicle);
+ if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, message: "Please enter your name and a valid email address." });
+ if (!phone) return res.status(400).json({ ok: false, message: "Please enter your phone number." });
+ const result = db.prepare(`INSERT INTO enquiries(name,email,country,start_date,duration,guests,interest,message,phone,tour_package,vehicle) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
+  .run(name, email, country, start_date, duration, guests, interest, message, phone, tour_package, vehicle);
+ res.json({ ok: true, id: result.lastInsertRowid });
 });
 
-app.get("/admin/login", (req,res) => res.send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login</title><link rel="stylesheet" href="/style.css"></head><body class="admin-bg"><form class="login panel" method="post" action="/admin/login"><p class="eyebrow">CEYLVARON TOURS</p><h1>Admin sign in</h1><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn">Sign in</button><p class="muted">${req.query.error ? "Login details not recognised." : "Private management area"}</p><a href="/">← Back to website</a></form></body></html>`));
-app.post("/admin/login",(req,res)=>{
- const u=process.env.ADMIN_USERNAME || "admin", p=process.env.ADMIN_PASSWORD || "";
- if(p && req.body.username===u && req.body.password===p){req.session.admin=true; return res.redirect("/admin");}
- res.redirect("/admin/login?error=1");
+app.get("/admin/login", (req, res) => res.send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login</title><link rel="stylesheet" href="/style.css"></head><body class="admin-bg"><form class="login panel" method="post" action="/admin/login"><p class="eyebrow">CEYLVARON TOURS</p><h1>Admin sign in</h1><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn">Sign in</button><p class="muted">${req.query.error ? "Login details not recognised." : "Private management area"}</p><a href="/">← Back to website</a></form></body></html>`));
+
+app.post("/admin/login", (req, res, next) => {
+ const expectedUsername = process.env.ADMIN_USERNAME || "admin";
+ const expectedPassword = process.env.ADMIN_PASSWORD || "";
+ const submittedUsername = String(req.body.username || "").trim();
+ const submittedPassword = String(req.body.password || "");
+
+ // Log diagnostic booleans only. Never log either password or secret.
+ console.log("[admin-login] attempt", {
+  usernamePresent: Boolean(submittedUsername),
+  passwordPresent: Boolean(submittedPassword),
+  usernameMatches: submittedUsername === expectedUsername,
+  passwordConfigured: Boolean(expectedPassword),
+  passwordMatches: Boolean(expectedPassword) && submittedPassword === expectedPassword,
+  secureRequest: req.secure
+ });
+
+ if (!expectedPassword || submittedUsername !== expectedUsername || submittedPassword !== expectedPassword) {
+  return res.redirect("/admin/login?error=1");
+ }
+
+ // Regenerate the session on successful authentication, then explicitly save
+ // it before redirecting so the browser receives a valid session cookie.
+ req.session.regenerate(err => {
+  if (err) return next(err);
+  req.session.admin = true;
+  req.session.save(saveErr => {
+   if (saveErr) return next(saveErr);
+   return res.redirect("/admin");
+  });
+ });
 });
-app.post("/admin/logout",adminOnly,(req,res)=>req.session.destroy(()=>res.redirect("/")));
-app.get("/admin",adminOnly,(req,res)=>{
- const rows=db.prepare("SELECT * FROM enquiries ORDER BY id DESC LIMIT 500").all();
- const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const statuses=["New","Contacted","Quoted","Awaiting Payment","Deposit Paid","Confirmed","Completed","Cancelled","Closed"];
- const body=rows.map(r=>`<tr data-status="${esc(r.status)}" data-search="${esc([r.id,r.name,r.email,r.phone,r.country,r.tour_package,r.start_date,r.interest,r.message].join(' ').toLowerCase())}">
+
+app.post("/admin/logout", adminOnly, (req, res, next) => {
+ req.session.destroy(err => {
+  if (err) return next(err);
+  res.clearCookie("ceylvaron.sid", { path: "/" });
+  res.redirect("/");
+ });
+});
+
+app.get("/admin", adminOnly, (req, res) => {
+ const rows = db.prepare("SELECT * FROM enquiries ORDER BY id DESC LIMIT 500").all();
+ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+ const statuses = ["New", "Contacted", "Quoted", "Awaiting Payment", "Deposit Paid", "Confirmed", "Completed", "Cancelled", "Closed"];
+ const body = rows.map(r => `<tr data-status="${esc(r.status)}" data-search="${esc([r.id, r.name, r.email, r.phone, r.country, r.tour_package, r.start_date, r.interest, r.message].join(" ").toLowerCase())}">
  <td><strong>#CT-${r.id}</strong><br><small>${esc(r.created_at)}</small></td>
  <td><b>${esc(r.name)}</b><br><a href="mailto:${encodeURIComponent(r.email)}">${esc(r.email)}</a><br>${esc(r.phone)}<br><small>${esc(r.country)}</small></td>
- <td><b>${esc(r.tour_package || 'Custom journey')}</b><br>${esc(r.start_date || 'Date flexible')}<br>${esc(r.duration || 'Flexible')} days · ${r.guests} guests<br><small>${esc(r.vehicle)}</small></td>
+ <td><b>${esc(r.tour_package || "Custom journey")}</b><br>${esc(r.start_date || "Date flexible")}<br>${esc(r.duration || "Flexible")} days · ${r.guests} guests<br><small>${esc(r.vehicle)}</small></td>
  <td>${esc(r.interest)}<br><small>${esc(r.message)}</small></td>
- <td><form method="post" action="/admin/status" class="status-form"><input type="hidden" name="id" value="${r.id}"><select name="status" aria-label="Status for enquiry ${r.id}">${statuses.map(st=>`<option value="${esc(st)}" ${r.status===st?"selected":""}>${esc(st)}</option>`).join("")}</select><button class="save" type="submit">Update</button></form></td></tr>`).join("");
- const counts=Object.fromEntries(statuses.map(st=>[st,rows.filter(r=>r.status===st).length]));
+ <td><form method="post" action="/admin/status" class="status-form"><input type="hidden" name="id" value="${r.id}"><select name="status" aria-label="Status for enquiry ${r.id}">${statuses.map(st => `<option value="${esc(st)}" ${r.status === st ? "selected" : ""}>${esc(st)}</option>`).join("")}</select><button class="save" type="submit">Update</button></form></td></tr>`).join("");
+ const counts = Object.fromEntries(statuses.map(st => [st, rows.filter(r => r.status === st).length]));
  res.send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Enquiries | Ceylvaron</title><link rel="stylesheet" href="/style.css"><style>
  .admin-main{max-width:1500px;margin:auto}.admin-tools{display:flex;gap:12px;flex-wrap:wrap;margin:24px 0}.admin-tools input,.admin-tools select{padding:12px 14px;border:1px solid #d9dfd8;background:#fff;min-width:210px;font:inherit}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;margin:24px 0}.stat{background:#fff;border:1px solid #e5e8e2;padding:15px}.stat b{display:block;font:600 25px Georgia;color:#174b40}.stat span{font-size:10px;letter-spacing:1px;text-transform:uppercase;color:#66736d}.status-form{display:flex;gap:6px;align-items:center;min-width:190px}.status-form select{max-width:145px;padding:8px;border:1px solid #ddd;background:white}.save{padding:8px 10px;background:#174b40;color:white;border:0;cursor:pointer}.empty-state{padding:25px;text-align:center;color:#66736d}@media(max-width:600px){.admin-main{padding:28px 4%}.admin-tools input,.admin-tools select{width:100%;min-width:0}.adminbar{padding:15px 4%}}
  </style></head><body><header class="adminbar"><a class="brand" href="/">CEYLVARON <em>TOURS</em></a><form method="post" action="/admin/logout"><button class="mini">Sign out</button></form></header><main class="admin-main"><p class="eyebrow">MANAGEMENT</p><h1>Tour enquiries</h1><p class="muted">Manage customer enquiries, review trip details and update each enquiry's progress. An enquiry is not a confirmed reservation.</p>
- <div class="stats"><div class="stat"><b>${rows.length}</b><span>Total enquiries</span></div><div class="stat"><b>${counts.New||0}</b><span>New</span></div><div class="stat"><b>${counts.Contacted||0}</b><span>Contacted</span></div><div class="stat"><b>${counts.Quoted||0}</b><span>Quoted</span></div><div class="stat"><b>${counts.Confirmed||0}</b><span>Confirmed</span></div></div>
- <div class="admin-tools"><input id="search" type="search" placeholder="Search name, email, phone, reference…" aria-label="Search enquiries"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option>${statuses.map(st=>`<option>${esc(st)}</option>`).join("")}</select><span id="resultCount" class="muted" style="align-self:center">${rows.length} enquiries</span></div>
+ <div class="stats"><div class="stat"><b>${rows.length}</b><span>Total enquiries</span></div><div class="stat"><b>${counts.New || 0}</b><span>New</span></div><div class="stat"><b>${counts.Contacted || 0}</b><span>Contacted</span></div><div class="stat"><b>${counts.Quoted || 0}</b><span>Quoted</span></div><div class="stat"><b>${counts.Confirmed || 0}</b><span>Confirmed</span></div></div>
+ <div class="admin-tools"><input id="search" type="search" placeholder="Search name, email, phone, reference…" aria-label="Search enquiries"><select id="statusFilter" aria-label="Filter by status"><option value="">All statuses</option>${statuses.map(st => `<option>${esc(st)}</option>`).join("")}</select><span id="resultCount" class="muted" style="align-self:center">${rows.length} enquiries</span></div>
  <div class="tablewrap"><table><thead><tr><th>Reference</th><th>Customer</th><th>Trip details</th><th>Interests / message</th><th>Status</th></tr></thead><tbody id="enquiryRows">${body || '<tr><td colspan="5" class="empty-state">No enquiries yet.</td></tr>'}</tbody></table></div></main>
  <script>const q=document.getElementById('search'),f=document.getElementById('statusFilter'),trs=[...document.querySelectorAll('#enquiryRows tr[data-search]')],count=document.getElementById('resultCount');function filterRows(){let n=0;const term=q.value.trim().toLowerCase(),status=f.value;trs.forEach(tr=>{const show=tr.dataset.search.includes(term)&&(!status||tr.dataset.status===status);tr.hidden=!show;if(show)n++;});count.textContent=n+' of '+trs.length+' enquiries';}q.addEventListener('input',filterRows);f.addEventListener('change',filterRows);</script></body></html>`);
 });
-app.post("/admin/status",adminOnly,(req,res)=>{
- const id=parseInt(req.body.id,10), status=["New","Contacted","Quoted","Awaiting Payment","Deposit Paid","Confirmed","Completed","Cancelled","Closed"].includes(req.body.status)?req.body.status:"New";
- if(id) db.prepare("UPDATE enquiries SET status=? WHERE id=?").run(status,id);
+
+app.post("/admin/status", adminOnly, (req, res) => {
+ const id = parseInt(req.body.id, 10);
+ const status = ["New", "Contacted", "Quoted", "Awaiting Payment", "Deposit Paid", "Confirmed", "Completed", "Cancelled", "Closed"].includes(req.body.status) ? req.body.status : "New";
+ if (id) db.prepare("UPDATE enquiries SET status=? WHERE id=?").run(status, id);
  res.redirect("/admin");
 });
-app.listen(PORT,()=>console.log(`Ceylvaron Tours running on http://localhost:${PORT}`));
+
+app.listen(PORT, () => console.log(`Ceylvaron Tours running on port ${PORT}`));
