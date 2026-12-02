@@ -79,6 +79,16 @@ order:3}.nav .nav-time-cta{order:4;margin-left:auto}}
 }
 </style>
 
+<style id="ceylvaron-realistic-flag-wave">
+/* Realistic fabric-like Sri Lankan flag wave */
+.ceyl-sri-lanka-flag{position:relative!important;perspective:180px;transform-style:preserve-3d;isolation:isolate}
+.ceyl-sri-lanka-flag .ceyl-flag-img{position:relative;z-index:0;transform-origin:left center;backface-visibility:hidden;animation:ceyl-flag-fabric 2.15s ease-in-out infinite;will-change:transform,filter}
+.ceyl-sri-lanka-flag::after{content:"";position:absolute;z-index:1;inset:0;pointer-events:none;border-radius:2px;background:linear-gradient(90deg,rgba(0,0,0,.22) 0%,rgba(255,255,255,.16) 18%,rgba(0,0,0,.10) 38%,rgba(255,255,255,.20) 58%,rgba(0,0,0,.12) 78%,rgba(255,255,255,.10) 100%);background-size:220% 100%;mix-blend-mode:soft-light;animation:ceyl-flag-shimmer 2.15s ease-in-out infinite}
+@keyframes ceyl-flag-fabric{0%,100%{transform:perspective(180px) rotateY(-8deg) skewY(-1deg) scaleX(.99);filter:drop-shadow(0 3px 4px rgba(0,0,0,.22))}25%{transform:perspective(180px) rotateY(5deg) skewY(1.2deg) scaleX(.98)}50%{transform:perspective(180px) rotateY(13deg) skewY(2deg) scaleX(.96);filter:drop-shadow(0 5px 6px rgba(0,0,0,.3))}75%{transform:perspective(180px) rotateY(2deg) skewY(-.5deg) scaleX(.985)}}
+@keyframes ceyl-flag-shimmer{0%,100%{background-position:100% 0;opacity:.48}50%{background-position:0 0;opacity:.8}}
+@media(prefers-reduced-motion:reduce){.ceyl-sri-lanka-flag,.ceyl-sri-lanka-flag .ceyl-flag-img,.ceyl-sri-lanka-flag::after{animation:none!important}}
+
+</style>
 </head>
 <body>
 <div class="top">CURATED SRI LANKA JOURNEYS · LOCAL EXPERTS · MADE FOR YOU</div>
