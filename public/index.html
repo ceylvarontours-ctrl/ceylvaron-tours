@@ -570,7 +570,6 @@ Chat on WhatsApp · +81 80-1030-6927</a></div>
 </script>
 
 <script>
-<script>
 function selectTourPackage(packageName, duration){
   var packageField=document.getElementById('tour-package');
   var durationField=document.getElementById('trip-duration');
@@ -581,16 +580,8 @@ function selectTourPackage(packageName, duration){
     messageField.value='I would like to enquire about the '+packageName+' ('+duration+' days) private tour.';
   }
 }
-</script>
-\nfunction selectAllIslandTour(){
-  var packageField=document.getElementById('tour-package');
-  var durationField=document.getElementById('trip-duration');
-  var messageField=document.querySelector('#enquiry textarea[name="message"]');
-  if(packageField) packageField.value='All-Island Sri Lanka Discovery – 16 Days';
-  if(durationField) durationField.value='16';
-  if(messageField && !messageField.value.trim()){
-    messageField.value='I would like to enquire about the All-Island Sri Lanka Discovery 16-day private tour.';
-  }
+function selectAllIslandTour(){
+  selectTourPackage('All-Island Sri Lanka Discovery – 16 Days','16');
 }
 </script>
 </body></html>
