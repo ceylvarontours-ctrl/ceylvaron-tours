@@ -739,41 +739,36 @@ function selectAllIslandTour(){
   selectTourPackage('All-Island Sri Lanka Discovery – 16 Days','16');
 }
 </script>
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
 <script>
 (function(){
-const routes={"heritage-itinerary": [["Dambulla", 7.8567, 80.6517], ["Sigiriya", 7.957, 80.7603], ["Polonnaruwa", 7.9403, 81.0], ["Kandy", 7.2906, 80.6337], ["Colombo", 6.9271, 79.8612]], "wild-itinerary": [["Negombo", 7.2083, 79.8358], ["Wilpattu", 8.5, 80.0], ["Anuradhapura", 8.3114, 80.4037], ["Minneriya", 8.0333, 80.9], ["Sigiriya", 7.957, 80.7603], ["Colombo", 6.9271, 79.8612]], "coast-itinerary": [["Colombo", 6.9271, 79.8612], ["Negombo", 7.2083, 79.8358], ["Galle", 6.0535, 80.217], ["Mirissa", 5.9483, 80.459], ["Yala", 6.3725, 81.5], ["Ella", 6.8667, 81.046], ["Nuwara Eliya", 6.9497, 80.7891], ["Kandy", 7.2906, 80.6337], ["Colombo", 6.9271, 79.8612]], "all-island-itinerary": [["Negombo", 7.2083, 79.8358], ["Anuradhapura", 8.3114, 80.4037], ["Jaffna", 9.6615, 80.0074], ["Trincomalee", 8.5874, 81.2335], ["Nilaveli", 8.693, 81.2065], ["Polonnaruwa", 7.9403, 81.0], ["Sigiriya", 7.957, 80.7603], ["Kandy", 7.2906, 80.6337], ["Nuwara Eliya", 6.9497, 80.7891], ["Ella", 6.8667, 81.046], ["Yala", 6.3725, 81.5], ["Mirissa", 5.9483, 80.459], ["Galle", 6.0535, 80.217], ["Colombo", 6.9271, 79.8612]]};
-const maps={};
-function showMap(id){
- if(maps[id]||!window.L)return;
- const el=document.getElementById('map-'+id);if(!el)return;
- const stops=routes[id],points=stops.map(s=>[s[1],s[2]]);
- const map=L.map(el,{scrollWheelZoom:false}).setView([7.8,80.7],7);
- L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{
-  maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
- }).addTo(map);
- const fallback=L.polyline(points,{color:'#b28a43',weight:4,opacity:.7,dashArray:'7 8'}).addTo(map);
- const coordString=stops.map(s=>s[2]+','+s[1]).join(';');
- fetch('https://router.project-osrm.org/route/v1/driving/'+coordString+'?overview=full&geometries=geojson')
-  .then(r=>r.ok?r.json():Promise.reject())
-  .then(data=>{
-   if(data.routes&&data.routes[0]){
-    map.removeLayer(fallback);
-    L.geoJSON(data.routes[0].geometry,{style:{color:'#b28a43',weight:5,opacity:.96,lineCap:'round',lineJoin:'round'}}).addTo(map);
-   }
-  }).catch(()=>{});
- stops.forEach((s,i)=>{
-  const icon=L.divIcon({className:'',html:'<div class="ceyl-map-number">'+(i+1)+'</div>',iconSize:[30,30],iconAnchor:[15,15]});
-  L.marker([s[1],s[2]],{icon}).addTo(map).bindPopup('<strong>'+(i+1)+'. '+s[0]+'</strong>');
- });
- map.fitBounds(L.latLngBounds(points).pad(.16));maps[id]=map;
+const routes={"heritage-itinerary": [["Dambulla",7.8567,80.6517],["Sigiriya",7.957,80.7603],["Polonnaruwa",7.9403,81.0],["Kandy",7.2906,80.6337],["Colombo",6.9271,79.8612]],"wild-itinerary":[["Negombo",7.2083,79.8358],["Wilpattu",8.5,80.0],["Anuradhapura",8.3114,80.4037],["Minneriya",8.0333,80.9],["Sigiriya",7.957,80.7603],["Colombo",6.9271,79.8612]],"coast-itinerary":[["Colombo",6.9271,79.8612],["Negombo",7.2083,79.8358],["Galle",6.0535,80.217],["Mirissa",5.9483,80.459],["Yala",6.3725,81.5],["Ella",6.8667,81.046],["Nuwara Eliya",6.9497,80.7891],["Kandy",7.2906,80.6337],["Colombo",6.9271,79.8612]],"all-island-itinerary":[["Negombo",7.2083,79.8358],["Anuradhapura",8.3114,80.4037],["Jaffna",9.6615,80.0074],["Trincomalee",8.5874,81.2335],["Nilaveli",8.693,81.2065],["Polonnaruwa",7.9403,81.0],["Sigiriya",7.957,80.7603],["Kandy",7.2906,80.6337],["Nuwara Eliya",6.9497,80.7891],["Ella",6.8667,81.046],["Yala",6.3725,81.5],["Mirissa",5.9483,80.459],["Galle",6.0535,80.217],["Colombo",6.9271,79.8612]]};
+const maps={}; let leafletLoading=false;
+function loadLeaflet(done){
+ if(window.L){done();return;}
+ if(leafletLoading){let n=0;const wait=setInterval(()=>{if(window.L){clearInterval(wait);done();}else if(++n>30){clearInterval(wait);showMapError('Map library could not load. Please check your internet connection or browser settings.');}},200);return;}
+ leafletLoading=true;
+ const script=document.createElement('script');script.src='https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js';script.crossOrigin='anonymous';
+ script.onload=()=>{leafletLoading=false;done();};script.onerror=()=>{leafletLoading=false;showMapError('Map could not load. Please check your internet connection and try again.');};document.head.appendChild(script);
 }
-document.addEventListener('click',function(e){
- const btn=e.target.closest('button[aria-controls]');
- if(!btn)return;
- const id=btn.getAttribute('aria-controls');
- if(routes[id])setTimeout(function(){showMap(id);if(maps[id])maps[id].invalidateSize();},180);
-});
+function showMapError(message){document.querySelectorAll('.ceyl-real-map').forEach(el=>{if(!el.dataset.mapReady&&!el.dataset.mapError){el.dataset.mapError='1';el.innerHTML='<div style="padding:22px;text-align:center;color:#53645d;font:600 13px/1.6 Arial,sans-serif">'+message+'</div>';}});}
+function showMap(id){
+ const el=document.getElementById('map-'+id);if(!el||maps[id])return;
+ loadLeaflet(()=>{
+  if(maps[id]||!el.isConnected)return;
+  el.dataset.mapReady='1';el.innerHTML='';
+  try{
+   const stops=routes[id],points=stops.map(s=>[s[1],s[2]]);
+   const map=L.map(el,{scrollWheelZoom:false}).setView([7.8,80.7],7);
+   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:18,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',crossOrigin:true}).addTo(map);
+   L.polyline(points,{color:'#b28a43',weight:4,opacity:.75,dashArray:'7 8'}).addTo(map);
+   stops.forEach((stop,i)=>{const icon=L.divIcon({className:'',html:'<div class="ceyl-map-number">'+(i+1)+'</div>',iconSize:[30,30],iconAnchor:[15,15]});L.marker([stop[1],stop[2]],{icon}).addTo(map).bindPopup('<strong>'+(i+1)+'. '+stop[0]+'</strong>');});
+   map.fitBounds(L.latLngBounds(points).pad(.16));maps[id]=map;
+   setTimeout(()=>map.invalidateSize(true),250);
+  }catch(err){el.dataset.mapReady='';el.innerHTML='<div style="padding:22px;text-align:center;color:#53645d;font:600 13px/1.6 Arial,sans-serif">Map could not be displayed. Please refresh the page and try again.</div>';}
+ });
+}
+document.addEventListener('click',function(e){const btn=e.target.closest('button[aria-controls]');if(!btn)return;const id=btn.getAttribute('aria-controls');if(!routes[id])return;setTimeout(()=>showMap(id),350);});
+window.addEventListener('resize',()=>Object.values(maps).forEach(m=>m.invalidateSize()));
 })();
 </script>
 <script id="ceylvaron-approved-review-data">
