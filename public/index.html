@@ -234,6 +234,27 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
   .ceyl-sri-lanka-flag{animation:none}
 }
 </style>
+
+<style id="ceylvaron-approved-reviews">
+.approved-reviews-wrap{max-width:1120px;margin:clamp(42px,7vw,76px) auto 0;padding-top:clamp(28px,5vw,48px);border-top:1px solid #e4dfd3}
+.approved-reviews-heading{text-align:center;max-width:650px;margin:0 auto 28px}
+.approved-reviews-heading .eyebrow{color:#a17d3e;font-size:10px;letter-spacing:2px;font-weight:800}
+.approved-reviews-heading h3{margin:8px 0 8px;color:#173a35;font:600 clamp(2rem,4vw,2.8rem)/1.05 'Cormorant Garamond',serif}
+.approved-reviews-heading>p:last-child{color:#68756f;font:400 13px/1.8 'Manrope',sans-serif}
+.approved-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.approved-review-card,.reviews-empty{background:#fff;border:1px solid #e6e1d6;padding:24px;box-shadow:0 10px 28px rgba(23,58,53,.045)}
+.approved-review-card{display:flex;flex-direction:column;min-height:210px}
+.approved-review-stars,.reviews-empty-stars{color:#bd9650;letter-spacing:3px;font-size:17px}
+.approved-review-quote{margin:16px 0 22px;color:#53645d;font:400 13px/1.85 'Manrope',sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+.approved-review-meta{margin-top:auto;padding-top:14px;border-top:1px solid #eee9df;display:flex;justify-content:space-between;gap:12px;align-items:flex-end}
+.approved-review-name{color:#173a35;font:800 11px 'Manrope',sans-serif;letter-spacing:.4px}
+.approved-review-detail{display:block;margin-top:4px;color:#87918a;font:500 9px 'Manrope',sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.reviews-empty{grid-column:1/-1;text-align:center;max-width:620px;margin:0 auto;padding:30px 24px}
+.reviews-empty h4{margin:12px 0 8px;color:#173a35;font:600 1.65rem 'Cormorant Garamond',serif}
+.reviews-empty p{margin:0;color:#68756f;font:400 12px/1.8 'Manrope',sans-serif}
+@media(max-width:760px){.approved-reviews-grid{grid-template-columns:1fr}.approved-review-card{min-height:0}.approved-reviews-wrap{margin-top:38px}}
+</style>
+
 </head>
 <body><div class="top" aria-label="Curated Sri Lanka journeys, local experts, made for you"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span></div></div>
 <nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.PNG" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#reviews">Guest Reviews</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><span class="ceyl-sri-lanka-flag" role="img" aria-label="Sri Lankan national flag">🇱🇰</span><a class="navbtn" href="/#contact">Plan My Trip</a></nav>
@@ -539,7 +560,7 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
     <input type="hidden" name="_next" value="https://ceylvarontours.com/?review=received#reviews">
     <label for="review-name">Your name</label><input id="review-name" name="Customer name" type="text" autocomplete="name" placeholder="Your name" required>
     <label for="review-country">Your country</label><input id="review-country" name="Country" type="text" autocomplete="country-name" placeholder="Where are you from?">
-    <label for="review-tour">Which tour did you experience?</label><select id="review-tour" name="Tour experienced" required><option value="" selected disabled>Select a tour</option><option>Island Heritage Trail</option><option>Wild Sri Lanka</option><option>Coast to Highlands</option><option>Customised journey</option></select>
+    <label for="review-tour">Which tour did you experience?</label><select id="review-tour" name="Tour experienced" required><option value="" selected disabled>Select a tour</option><option>Island Heritage Trail</option><option>Wild Sri Lanka</option><option>Coast to Highlands</option><option>All-Island Sri Lanka Discovery</option><option>Customised journey</option></select>
     <label id="review-rating-label">Your rating</label>
     <div class="star-rating" role="radiogroup" aria-labelledby="review-rating-label" aria-label="Choose a star rating">
       <label class="star-option" title="5 stars"><input type="radio" name="Rating" value="5 stars" required aria-label="5 stars"><span aria-hidden="true">★</span></label>
@@ -553,7 +574,18 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
     <button type="submit">Submit your review</button>
     <p class="review-small">Your review will be sent to our team for checking. It will not appear publicly until it has been reviewed and approved. Please do not include private or sensitive information.</p>
   </form>
-</div></section>
+</div>
+  <div class="approved-reviews-wrap">
+    <div class="approved-reviews-heading">
+      <p class="eyebrow">KIND WORDS FROM OUR GUESTS</p>
+      <h3>Stories from the journey.</h3>
+      <p>Read experiences shared by travellers who have explored Sri Lanka with us.</p>
+    </div>
+    <div id="approved-reviews" class="approved-reviews-grid" aria-live="polite">
+      <div class="reviews-empty"><span class="reviews-empty-stars" aria-hidden="true">★★★★★</span><h4>Be one of our first featured guests.</h4><p>We are looking forward to sharing genuine traveller experiences here. Approved reviews will appear in this space.</p></div>
+    </div>
+  </div>
+</section>
 
 <section class="section" id="destinations"><div class="head"><div><p class="eyebrow">THE ISLAND IN PICTURES</p><h2>Discover Sri Lanka.</h2></div><p>From ancient heritage and hill-country railways to wildlife, tea country and the southern coast.</p></div><div class="cards destination-cards"><article class="trip"><div class="photo"><img src="/destination-1.jpg" alt="Sigiriya Rock, Sri Lanka" loading="lazy"></div><div class="tripbody"><h3>Sigiriya</h3><p>Explore the island’s remarkable ancient heritage.</p></div></article><article class="trip"><div class="photo"><img src="/destination-3.jpg" alt="Scenic train journey through Sri Lanka hill country" loading="lazy"></div><div class="tripbody"><h3>Hill Country</h3><p>Take in green mountains and scenic railway journeys.</p></div></article><article class="trip"><div class="photo"><img src="/destination-6.jpg" alt="Galle Lighthouse on Sri Lanka's southern coast" loading="lazy"></div><div class="tripbody"><h3>Southern Coast</h3><p>Discover historic coastal towns and ocean views.</p></div></article></div><p style="text-align:center;margin-top:32px"><a class="btn gold" href="/gallery.html">Explore the full photo gallery</a></p></section>
 <section class="band" id="difference"><div class="bandphoto"></div><div class="bandcopy"><p class="eyebrow">MORE THAN A HOLIDAY</p><h2>Travel deeper.<br>Feel more.</h2><p>Our Sri Lanka-based team helps connect you with drivers, knowledgeable guides and memorable local experiences — with the freedom to travel at your own pace.</p><div class="features"><div><b>Local insight</b><small>People who know the island.</small></div><div><b>Your own pace</b><small>Private routes, made flexible.</small></div><div><b>Real moments</b><small>Experiences beyond the usual.</small></div></div></div></section>
@@ -669,4 +701,27 @@ document.addEventListener('click',function(e){
  if(routes[id])setTimeout(function(){showMap(id);if(maps[id])maps[id].invalidateSize();},180);
 });
 })();
-</script></body></html>
+</script>
+<script id="ceylvaron-approved-review-data">
+(function(){
+  // Add only genuine reviews after receiving permission to publish them.
+  // Example: {name:'First name', country:'Country', tour:'Tour name', rating:5, text:'Guest review'}
+  const publishedReviews = [];
+  const container = document.getElementById('approved-reviews');
+  if (!container) return;
+  if (!publishedReviews.length) return;
+  container.replaceChildren();
+  publishedReviews.forEach(function(review){
+    const card=document.createElement('article'); card.className='approved-review-card';
+    const stars=document.createElement('div'); stars.className='approved-review-stars'; stars.setAttribute('aria-label',String(review.rating)+' out of 5 stars'); stars.textContent='★'.repeat(Math.max(1,Math.min(5,Number(review.rating)||5)));
+    const quote=document.createElement('p'); quote.className='approved-review-quote'; quote.textContent='“'+review.text+'”';
+    const meta=document.createElement('div'); meta.className='approved-review-meta';
+    const person=document.createElement('div');
+    const name=document.createElement('div'); name.className='approved-review-name'; name.textContent=review.name;
+    const detail=document.createElement('span'); detail.className='approved-review-detail'; detail.textContent=[review.tour,review.country].filter(Boolean).join(' · ');
+    person.append(name,detail); meta.append(person); card.append(stars,quote,meta); container.append(card);
+  });
+})();
+</script>
+
+</body></html>
