@@ -129,40 +129,24 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 </style>
 
 
-<style id="ceylvaron-premium-header">
-/* Premium emerald header — logo markup and original logo styling intentionally untouched */
+<style id="ceylvaron-header-only">
 .top{
-  position:relative;display:block;overflow:hidden;white-space:nowrap;
-  padding:13px 0!important;
-  background:linear-gradient(105deg,#092b26 0%,#16483d 48%,#092b26 100%)!important;
-  color:#f4e8c9!important;border-bottom:1px solid rgba(205,171,103,.65);
-  font-size:clamp(10px,1.25vw,14px)!important;
-  letter-spacing:3.5px!important;text-align:left!important;
+ position:relative;display:block;overflow:hidden;white-space:nowrap;
+ padding:13px 0!important;
+ background:linear-gradient(105deg,#092b26 0%,#16483d 48%,#092b26 100%)!important;
+ color:#f4e8c9!important;border-bottom:1px solid rgba(205,171,103,.65);
+ font-size:clamp(10px,1.25vw,14px)!important;letter-spacing:3.5px!important;text-align:left!important;
 }
 .top-marquee{display:flex;width:max-content;min-width:200%;animation:ct-marquee 29s linear infinite}
 .top-marquee span{display:flex;align-items:center;flex:none;padding-right:72px}
 .top-marquee i{font-style:normal;color:#d5b36e;padding:0 24px;font-size:.85em}
 .top:hover .top-marquee{animation-play-state:paused}
 @keyframes ct-marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-.nav{
-  position:relative;isolation:isolate;
-  background:linear-gradient(112deg,#0b302a 0%,#17483d 52%,#0a2d27 100%)!important;
-  border-bottom:1px solid rgba(205,171,103,.55)!important;
-  box-shadow:0 9px 28px rgba(4,23,20,.22)!important;
-}
-.nav:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-  background:radial-gradient(ellipse at 18% 0%,rgba(214,183,119,.13),transparent 48%)}
+.nav{position:relative;isolation:isolate;background:linear-gradient(112deg,#0b302a 0%,#17483d 52%,#0a2d27 100%)!important;border-bottom:1px solid rgba(205,171,103,.55)!important;box-shadow:0 9px 28px rgba(4,23,20,.22)!important}
+.nav:before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 0%,rgba(214,183,119,.13),transparent 48%)}
 .nav .links a{color:#f4eddf!important;transition:color .22s ease,text-shadow .22s ease;letter-spacing:.7px!important}
 .nav .links a:hover{color:#e0bf7b!important;text-shadow:0 0 14px rgba(224,191,123,.28)}
-.nav .navbtn{
-  display:inline-flex;align-items:center;justify-content:center;
-  color:#173a32!important;
-  background:linear-gradient(135deg,#f0d99f 0%,#c59b55 48%,#eed49a 100%)!important;
-  border:1px solid #f3dfb0!important;border-radius:3px!important;
-  box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.55);
-  text-transform:uppercase;letter-spacing:2px!important;
-  transition:transform .22s ease,filter .22s ease,box-shadow .22s ease;
-}
+.nav .navbtn{display:inline-flex;align-items:center;justify-content:center;color:#173a32!important;background:linear-gradient(135deg,#f0d99f 0%,#c59b55 48%,#eed49a 100%)!important;border:1px solid #f3dfb0!important;border-radius:3px!important;box-shadow:0 7px 20px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.55);text-transform:uppercase;letter-spacing:2px!important;transition:transform .22s ease,filter .22s ease,box-shadow .22s ease}
 .nav .navbtn:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 11px 25px rgba(0,0,0,.28)}
 @media(max-width:760px){.top{padding:11px 0!important;letter-spacing:2px!important}.top-marquee{animation-duration:22s}}
 @media(prefers-reduced-motion:reduce){.top-marquee{animation:none;min-width:0}.top-marquee span:nth-child(2){display:none}}
@@ -170,7 +154,7 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 
 </head>
 <body><div class="top"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <i>✦</i> LOCAL EXPERTS <i>✦</i> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <i>✦</i> LOCAL EXPERTS <i>✦</i> MADE FOR YOU</span></div></div>
-<nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.png" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#reviews">Guest Reviews</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><a class="navbtn" href="/#contact">Plan My Trip</a></nav>
+<nav class="nav"><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo-header.png" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#reviews">Guest Reviews</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><a class="navbtn" href="/#contact">Plan My Trip</a></nav>
 <header class="hero"><div class="hero-in"><p class="eyebrow">A LITTLE ISLAND. A WORLD OF WONDER.</p><h1>Find your own<br>way through Sri Lanka.</h1><p>Ancient kingdoms, wild landscapes and warm island hospitality. Discover the real Sri Lanka on a journey shaped around you.</p><a class="btn gold" href="#journeys">Explore our journeys ↗</a><div class="trust"><span>Local knowledge</span><span>Private journeys</span><span>Thoughtfully planned</span></div></div></header>
 <section class="section" id="journeys"><div class="head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Journeys worth<br>remembering.</h2></div><p>Explore a few ways to experience the island. Every itinerary can be tailored to your pace. Prices are provided after checking your dates, group size and supplier availability.</p></div>
 <div class="cards">
