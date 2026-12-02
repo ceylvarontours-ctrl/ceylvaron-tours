@@ -258,6 +258,12 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 .review-carousel-controls button:focus-visible{outline:3px solid #c6a15e;outline-offset:3px}
 .review-carousel-count{min-width:54px;text-align:center;color:#7a827b;font:700 10px 'Manrope',sans-serif;letter-spacing:1px}
 @media(max-width:760px){.approved-review-card{flex-basis:88%;min-height:0}.approved-reviews-wrap{margin-top:38px}.approved-reviews-grid{gap:12px}}
+
+/* Guest review average rating summary */
+.review-average{display:flex;flex-direction:column;align-items:center;gap:5px;margin:18px auto 24px;padding:17px 22px;max-width:300px;background:#fff;border:1px solid #e6e1d6;border-top:3px solid #c6a15e;box-shadow:0 8px 24px rgba(23,58,53,.05)}
+.review-average-score{color:#173a35;font:700 clamp(2rem,5vw,2.6rem)/1 'Manrope',sans-serif;letter-spacing:-1px}
+.review-average-stars{color:#bd9650;font-size:20px;letter-spacing:4px}
+.review-average-caption{color:#87918a;font:700 9px 'Manrope',sans-serif;letter-spacing:1.4px;text-transform:uppercase}
 </style>
 
 </head>
@@ -584,6 +590,11 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
     <div class="approved-reviews-heading">
       <p class="eyebrow">KIND WORDS FROM OUR GUESTS</p>
       <h3>Stories from the journey.</h3>
+      <div class="review-average" aria-label="Average guest rating 5.0 out of 5 based on 2 reviews">
+        <div class="review-average-score" id="review-average-score">5.0 / 5</div>
+        <div class="review-average-stars" aria-hidden="true">★★★★★</div>
+        <div class="review-average-caption" id="review-average-caption">Average guest rating · 2 reviews</div>
+      </div>
       <p>Read experiences shared by travellers who have explored Sri Lanka with us.</p>
     </div>
     <div id="approved-reviews" class="approved-reviews-grid" aria-live="polite">
@@ -756,6 +767,14 @@ A wonderful experience that I will always remember. Highly recommended for anyon
   ];
   const container = document.getElementById('approved-reviews');
   if (!container) return;
+  const validRatings = publishedReviews.map(r => Number(r.rating)).filter(r => Number.isFinite(r) && r >= 1 && r <= 5);
+  const average = validRatings.length ? validRatings.reduce((sum, rating) => sum + rating, 0) / validRatings.length : 0;
+  const averageScore = document.getElementById('review-average-score');
+  const averageCaption = document.getElementById('review-average-caption');
+  const averageSummary = document.querySelector('.review-average');
+  if (averageScore) averageScore.textContent = average.toFixed(1) + ' / 5';
+  if (averageCaption) averageCaption.textContent = 'Average guest rating · ' + validRatings.length + (validRatings.length === 1 ? ' review' : ' reviews');
+  if (averageSummary) averageSummary.setAttribute('aria-label', 'Average guest rating ' + average.toFixed(1) + ' out of 5 based on ' + validRatings.length + ' reviews');
   if (!publishedReviews.length) return;
   container.replaceChildren();
   publishedReviews.forEach(function(review){
