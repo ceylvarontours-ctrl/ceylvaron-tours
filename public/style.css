@@ -104,61 +104,9 @@ td select{background:#f8f8f4!important;color:#172a27!important}
 /* All-Island 16-day tour selection */
 .all-island-select{margin:14px 0 8px;display:inline-block;text-decoration:none}
 
-
-/* CEYLVARON TOURS — International Premium Design */
-:root{--ct-gold:#d6b477;--ct-ivory:#f4f0e6}
-html{scroll-padding-top:100px}
-body:not(.admin-bg){font-family:'DM Sans',Arial,sans-serif;-webkit-font-smoothing:antialiased}
-body:not(.admin-bg) .nav{min-height:94px;height:auto;padding:12px clamp(18px,4.5vw,72px);gap:clamp(12px,2vw,30px);background:rgba(4,25,20,.96);border-bottom:1px solid rgba(214,180,119,.48);box-shadow:0 12px 35px rgba(0,0,0,.18);backdrop-filter:blur(16px)}
-body:not(.admin-bg) .brand img{width:clamp(142px,15vw,196px);height:70px;object-fit:contain}
-body:not(.admin-bg) .links{align-items:center;gap:clamp(12px,1.8vw,28px);color:#f1eadc;font-size:11px;letter-spacing:1.15px;text-transform:uppercase}
-body:not(.admin-bg) .links a{position:relative;padding:12px 0;transition:color .25s}
-body:not(.admin-bg) .links a:hover{color:#ead5a5}
-body:not(.admin-bg) .navbtn,body:not(.admin-bg) .btn{border-radius:2px;padding:15px 23px;letter-spacing:1.35px;font-size:10px;transition:transform .25s,box-shadow .25s}
-body:not(.admin-bg) .navbtn,body:not(.admin-bg) .btn.gold{background:linear-gradient(135deg,#ead39f,#bd9655);color:#102d25;box-shadow:0 8px 22px rgba(0,0,0,.2)}
-body:not(.admin-bg) .navbtn:hover,body:not(.admin-bg) .btn:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(0,0,0,.25)}
-body:not(.admin-bg) .hero{min-height:clamp(620px,76vh,820px);position:relative;isolation:isolate;overflow:hidden;background:linear-gradient(90deg,rgba(3,20,16,.88),rgba(4,24,19,.42) 55%,rgba(4,24,19,.12)),linear-gradient(0deg,rgba(3,20,16,.4),transparent 45%),url('/seegiriya-01.jpg') center 43%/cover no-repeat}
-body:not(.admin-bg) .hero-in{width:min(760px,88%);max-width:760px;margin-left:clamp(24px,8.5vw,150px);padding:clamp(72px,10vw,120px) 0}
-body:not(.admin-bg) .eyebrow{color:var(--ct-gold);font-size:10px;letter-spacing:3.4px;line-height:1.8}
-body:not(.admin-bg) .hero h1{max-width:760px;margin:22px 0 24px;font:500 clamp(48px,6.3vw,82px)/1.04 'Playfair Display',Georgia,serif;letter-spacing:-1.5px;text-shadow:0 5px 25px rgba(0,0,0,.24)}
-body:not(.admin-bg) .hero p:not(.eyebrow){max-width:570px;color:rgba(250,248,240,.92);font-size:clamp(15px,1.25vw,18px);line-height:1.9}
-body:not(.admin-bg) .trust{gap:16px 26px;color:rgba(246,240,225,.9);font-size:9px;letter-spacing:1.3px}
-body:not(.admin-bg) .section{padding:clamp(70px,8vw,112px) clamp(22px,7vw,112px)}
-body:not(.admin-bg) .head{margin-bottom:42px;align-items:end}
-body:not(.admin-bg) .section h2,body:not(.admin-bg) .band h2,body:not(.admin-bg) .contact h2{font-size:clamp(36px,4.4vw,58px);line-height:1.08;letter-spacing:-.6px}
-body:not(.admin-bg) .head>p{max-width:500px;font-size:14px;line-height:1.95}
-body:not(.admin-bg) .cards{gap:24px}
-body:not(.admin-bg) .trip{overflow:hidden;border:1px solid rgba(214,180,119,.25)!important;border-radius:3px;box-shadow:0 15px 38px rgba(0,0,0,.18)!important;transition:transform .35s,box-shadow .35s}
-body:not(.admin-bg) .trip:hover{transform:translateY(-6px);box-shadow:0 24px 48px rgba(0,0,0,.26)!important}
-body:not(.admin-bg) .photo{height:clamp(220px,22vw,300px)}
-body:not(.admin-bg) .tripbody{padding:26px 25px 28px}
-body:not(.admin-bg) .tripbody h3{font-size:27px;line-height:1.15}
-body:not(.admin-bg) .tripbody p{font-size:13px;line-height:1.85}
-body:not(.admin-bg) .band{border-top:1px solid rgba(214,180,119,.2);border-bottom:1px solid rgba(214,180,119,.2)}
-body:not(.admin-bg) .bandphoto{min-height:560px}
-body:not(.admin-bg) .bandcopy{padding:clamp(48px,7vw,100px) clamp(28px,7vw,100px)}
-body:not(.admin-bg) .steps>div{padding:28px 25px;border:1px solid rgba(214,180,119,.22);background:rgba(15,54,44,.42)}
-body:not(.admin-bg) .contact{padding:clamp(65px,8vw,110px) clamp(22px,8vw,120px);gap:clamp(30px,6vw,90px);border-top:1px solid rgba(214,180,119,.28)}
-body:not(.admin-bg) .form{padding:clamp(22px,3vw,38px);border-radius:3px;box-shadow:0 20px 55px rgba(0,0,0,.28)!important}
-body:not(.admin-bg) .form input,body:not(.admin-bg) .form select,body:not(.admin-bg) .form textarea{min-height:46px;border-radius:2px}
-body:not(.admin-bg) .footer{padding:58px clamp(22px,7vw,110px) 25px;border-top:1px solid rgba(214,180,119,.3)}
-@media(max-width:1000px){body:not(.admin-bg) .nav{gap:12px;padding:10px 18px}body:not(.admin-bg) .links{gap:12px;font-size:9px}body:not(.admin-bg) .brand img{width:145px}}
-@media(max-width:800px){
-body:not(.admin-bg) .nav{min-height:76px;height:auto;padding:8px 14px}
-body:not(.admin-bg) .brand img{width:132px;height:58px}
-body:not(.admin-bg) .hero{min-height:690px;background:linear-gradient(180deg,rgba(3,20,16,.22),rgba(3,20,16,.52) 38%,rgba(3,20,16,.9)),url('/seegiriya-01.jpg') 56% center/cover no-repeat}
-body:not(.admin-bg) .hero-in{width:100%;max-width:620px;margin:0;padding:clamp(230px,40vh,330px) 24px 55px}
-body:not(.admin-bg) .hero h1{font-size:clamp(43px,11vw,62px);line-height:1.05;letter-spacing:-.8px}
-body:not(.admin-bg) .hero p:not(.eyebrow){font-size:15px;line-height:1.8}
-body:not(.admin-bg) .trust{gap:12px 18px;margin-top:25px;font-size:8px}
-body:not(.admin-bg) .section{padding:68px 22px}
-body:not(.admin-bg) .head{margin-bottom:30px}
-body:not(.admin-bg) .cards,body:not(.admin-bg) .steps{grid-template-columns:1fr;gap:18px}
-body:not(.admin-bg) .photo{height:250px}
-body:not(.admin-bg) .band,.contact{grid-template-columns:1fr}
-body:not(.admin-bg) .bandphoto{min-height:300px}
-body:not(.admin-bg) .bandcopy{padding:48px 24px}
-body:not(.admin-bg) .contact{padding:62px 22px;gap:28px}
-body:not(.admin-bg) .footer{padding:44px 22px 22px}
-}
-@media(prefers-reduced-motion:reduce){body:not(.admin-bg) *,body:not(.admin-bg) *:before,body:not(.admin-bg) *:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+/* International SEO landing-page links */
+.ct-seo-link-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.ct-seo-link-grid a{display:flex;flex-direction:column;gap:12px;padding:22px;border:1px solid rgba(214,180,119,.3);background:rgba(17,58,47,.55);color:#f2eee5;font:600 16px 'Playfair Display',Georgia,serif;transition:transform .2s,border-color .2s}
+.ct-seo-link-grid a span{color:#dfc18a;font:700 10px 'DM Sans',Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.ct-seo-link-grid a:hover{transform:translateY(-3px);border-color:#d6b477}
+@media(max-width:800px){.ct-seo-link-grid{grid-template-columns:1fr}}
