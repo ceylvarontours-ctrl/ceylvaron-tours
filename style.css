@@ -1,1 +1,105 @@
-:root{--green:#174b40;--deep:#10352f;--gold:#c9a86a;--cream:#f7f5ef;--ink:#172a27;--muted:#66736d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif}a{text-decoration:none;color:inherit}.top{background:var(--deep);color:#eee;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}.nav{height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #eee}.brand{font:700 21px 'Playfair Display';letter-spacing:2px;color:var(--green)}.brand em{font-style:normal;color:var(--gold)}.brand small{display:block;font:9px 'DM Sans';letter-spacing:2px;color:#9a8050;margin-top:4px}.links{display:flex;gap:28px;font-size:13px;font-weight:600}.navbtn,.btn{display:inline-block;background:var(--green);color:white;padding:14px 21px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:0;cursor:pointer}.btn.gold{background:var(--gold);color:#18332c}.hero{min-height:590px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,#09211dcc,#09211d22),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85') center/cover}.hero-in{max-width:720px;margin-left:9%;padding:70px 22px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}.hero h1{font:600 clamp(42px,6vw,76px)/1.05 'Playfair Display';margin:20px 0}.hero p:not(.eyebrow){max-width:540px;line-height:1.8;color:#eee;margin-bottom:28px}.trust{display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.trust span:before{content:'✦ ';color:var(--gold)}.section{padding:90px 7%}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}.section h2,.band h2,.contact h2{font:600 clamp(32px,4vw,48px)/1.15 'Playfair Display';margin:12px 0}.head>p{max-width:450px;color:var(--muted);line-height:1.8;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.trip{border:1px solid #e8e9e4}.photo{height:225px;background-position:center;background-size:cover;position:relative}.photo span{position:absolute;top:15px;left:15px;background:white;padding:8px 11px;font-size:10px;text-transform:uppercase;font-weight:bold;letter-spacing:1px}.sigiriya{background-image:url('https://images.unsplash.com/photo-1588598198321-9735fd5f9f1b?auto=format&fit=crop&w=900&q=85')}.safari{background-image:url('https://images.unsplash.com/photo-1549366021-9f761d450615?auto=format&fit=crop&w=900&q=85')}.coast{background-image:url('https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=85')}.tripbody{padding:22px}.tripbody small{font-size:10px;letter-spacing:1px;color:#89938d}.tripbody h3{font:600 25px 'Playfair Display';margin:10px 0}.tripbody p{font-size:13px;line-height:1.7;color:var(--muted);min-height:45px}.tripbody a{display:inline-block;border-top:1px solid #eee;padding-top:15px;margin-top:12px;color:var(--green);font-weight:bold;font-size:13px}.band{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}.bandphoto{min-height:470px;background:url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?auto=format&fit=crop&w=1200&q=85') center/cover}.bandcopy{padding:70px 12%;align-self:center}.bandcopy>p:not(.eyebrow){font-size:13px;line-height:1.9;color:var(--muted)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.features div{border-top:1px solid #d7d9d1;padding-top:14px}.features b{font:600 17px 'Playfair Display'}.features small{display:block;color:var(--muted);font-size:11px;margin-top:7px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.steps i{font:italic 42px 'Playfair Display';color:var(--gold)}.steps h3{font:600 21px 'Playfair Display'}.steps p{font-size:13px;line-height:1.8;color:var(--muted)}.contact{padding:85px 8%;background:var(--deep);color:white;display:grid;grid-template-columns:1fr 1.1fr;gap:60px}.contactintro{align-self:center}.contactintro>p:not(.eyebrow){line-height:1.8;color:#d4ded7;font-size:14px}.note{border-left:2px solid var(--gold);padding:12px 16px;color:#d4ded7;font-size:12px;line-height:1.7;margin-top:25px}.form{background:white;color:var(--ink);padding:28px}.form label,.login label{display:block;font-size:11px;font-weight:700;margin-bottom:15px;color:#45564f}.form input,.form select,.form textarea,.login input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #dce2dc;background:#fff;font:13px 'DM Sans';color:var(--ink)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form button{width:100%}.form button:disabled{opacity:.6;cursor:wait}.formmsg{font-size:12px;color:var(--green);line-height:1.6}.footer{background:#0b2823;color:#d6ddd6;padding:45px 7% 22px}.light{color:white}.footer>div:first-child>p{font-size:12px;color:#b6c2ba}.footlinks{display:flex;gap:22px;flex-wrap:wrap;margin:25px 0;font-size:12px;color:#c6d1c9}.copy{border-top:1px solid #ffffff22;padding-top:18px;font-size:10px;color:#91a39a}.admin-bg{background:var(--cream);min-height:100vh;padding:40px 18px}.panel{background:white;padding:32px;max-width:420px;margin:5vh auto;box-shadow:0 10px 40px #1233}.login h1,.admin-main h1{font:600 34px 'Playfair Display'}.login .btn{width:100%;margin-top:10px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.adminbar{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}.adminbar form{margin:0}.mini{padding:8px 12px;border:1px solid #ccc;background:white;cursor:pointer}.admin-main{padding:45px 6%}.tablewrap{overflow:auto;background:white;border:1px solid #e5e8e2}table{border-collapse:collapse;width:100%;min-width:900px;font-size:12px}th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0eb;vertical-align:top}th{background:#f4f5f0;text-transform:uppercase;font-size:10px;letter-spacing:1px}td small{color:#7d8981}td select{padding:7px;border:1px solid #ddd;margin-right:5px}@media(max-width:800px){.links{display:none}.nav{height:70px}.hero-in{margin:0}.section{padding:65px 6%}.head{display:block}.cards,.steps{grid-template-columns:1fr}.band,.contact{grid-template-columns:1fr}.bandphoto{min-height:280px}.bandcopy{padding:48px 8%}.features{grid-template-columns:1fr}.contact{padding:60px 6%;gap:25px}.twocol{grid-template-columns:1fr}.form{padding:20px}.footlinks{gap:15px}}
+:root{--green:#174b40;--deep:#10352f;--gold:#c9a86a;--cream:#f7f5ef;--ink:#172a27;--muted:#66736d}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;color:var(--ink);font-family:'DM Sans',sans-serif}a{text-decoration:none;color:inherit}.top{background:var(--deep);color:#eee;text-align:center;padding:10px;font-size:10px;letter-spacing:2px}.nav{height:80px;display:flex;align-items:center;justify-content:space-between;padding:0 6%;position:sticky;top:0;background:#fff;z-index:5;border-bottom:1px solid #eee}.brand{display:flex;align-items:center}.brand img{display:block;width:190px;height:66px;object-fit:contain}.footer .brand img{width:210px;height:90px;object-position:left center}.links{display:flex;gap:28px;font-size:13px;font-weight:600}.navbtn,.btn{display:inline-block;background:var(--green);color:white;padding:14px 21px;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border:0;cursor:pointer}.btn.gold{background:var(--gold);color:#18332c}.hero{min-height:590px;display:flex;align-items:center;color:white;background:linear-gradient(90deg,rgba(5,24,20,.82),rgba(5,24,20,.24)),url('/seegiriya-01.jpg') center 43%/cover no-repeat}.hero-in{max-width:720px;margin-left:9%;padding:70px 22px}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);font-weight:700}.hero h1{font:600 clamp(42px,6vw,76px)/1.05 'Playfair Display';margin:20px 0}.hero p:not(.eyebrow){max-width:540px;line-height:1.8;color:#eee;margin-bottom:28px}.trust{display:flex;gap:25px;flex-wrap:wrap;margin-top:35px;font-size:10px;letter-spacing:1px;text-transform:uppercase}.trust span:before{content:'✦ ';color:var(--gold)}.section{padding:90px 7%}.head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:35px}.section h2,.band h2,.contact h2{font:600 clamp(32px,4vw,48px)/1.15 'Playfair Display';margin:12px 0}.head>p{max-width:450px;color:var(--muted);line-height:1.8;font-size:14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}.trip{border:1px solid #e8e9e4}.photo{height:225px;background-position:center;background-size:cover;position:relative}.photo span{position:absolute;top:15px;left:15px;background:white;padding:8px 11px;font-size:10px;text-transform:uppercase;font-weight:bold;letter-spacing:1px}.sigiriya{background-image:url('/assets/destination-1.jpg')}.safari{background-image:url('/assets/tour-4.jpg')}.coast{background-image:url('/assets/tour-1.jpg')}.tripbody{padding:22px}.tripbody small{font-size:10px;letter-spacing:1px;color:#89938d}.tripbody h3{font:600 25px 'Playfair Display';margin:10px 0}.tripbody p{font-size:13px;line-height:1.7;color:var(--muted);min-height:45px}.tripbody a{display:inline-block;border-top:1px solid #eee;padding-top:15px;margin-top:12px;color:var(--green);font-weight:bold;font-size:13px}.band{display:grid;grid-template-columns:1fr 1fr;background:var(--cream)}.bandphoto{min-height:470px;background:url('/assets/tour-3.jpg') center/cover}.bandcopy{padding:70px 12%;align-self:center}.bandcopy>p:not(.eyebrow){font-size:13px;line-height:1.9;color:var(--muted)}.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}.features div{border-top:1px solid #d7d9d1;padding-top:14px}.features b{font:600 17px 'Playfair Display'}.features small{display:block;color:var(--muted);font-size:11px;margin-top:7px}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}.steps i{font:italic 42px 'Playfair Display';color:var(--gold)}.steps h3{font:600 21px 'Playfair Display'}.steps p{font-size:13px;line-height:1.8;color:var(--muted)}.contact{padding:85px 8%;background:var(--deep);color:white;display:grid;grid-template-columns:1fr 1.1fr;gap:60px}.contactintro{align-self:center}.contactintro>p:not(.eyebrow){line-height:1.8;color:#d4ded7;font-size:14px}.note{border-left:2px solid var(--gold);padding:12px 16px;color:#d4ded7;font-size:12px;line-height:1.7;margin-top:25px}.form{background:white;color:var(--ink);padding:28px}.form label,.login label{display:block;font-size:11px;font-weight:700;margin-bottom:15px;color:#45564f}.form input,.form select,.form textarea,.login input{display:block;width:100%;margin-top:7px;padding:12px;border:1px solid #dce2dc;background:#fff;font:13px 'DM Sans';color:var(--ink)}.twocol{display:grid;grid-template-columns:1fr 1fr;gap:14px}.form button{width:100%}.form button:disabled{opacity:.6;cursor:wait}.formmsg{font-size:12px;color:var(--green);line-height:1.6}.footer{background:#0b2823;color:#d6ddd6;padding:45px 7% 22px}.light{color:white}.footer>div:first-child>p{font-size:12px;color:#b6c2ba}.footlinks{display:flex;gap:22px;flex-wrap:wrap;margin:25px 0;font-size:12px;color:#c6d1c9}.copy{border-top:1px solid #ffffff22;padding-top:18px;font-size:10px;color:#91a39a}.admin-bg{background:var(--cream);min-height:100vh;padding:40px 18px}.panel{background:white;padding:32px;max-width:420px;margin:5vh auto;box-shadow:0 10px 40px #1233}.login h1,.admin-main h1{font:600 34px 'Playfair Display'}.login .btn{width:100%;margin-top:10px}.muted{color:var(--muted);font-size:13px;line-height:1.7}.adminbar{padding:20px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}.adminbar form{margin:0}.mini{padding:8px 12px;border:1px solid #ccc;background:white;cursor:pointer}.admin-main{padding:45px 6%}.tablewrap{overflow:auto;background:white;border:1px solid #e5e8e2}table{border-collapse:collapse;width:100%;min-width:900px;font-size:12px}th,td{text-align:left;padding:14px;border-bottom:1px solid #edf0eb;vertical-align:top}th{background:#f4f5f0;text-transform:uppercase;font-size:10px;letter-spacing:1px}td small{color:#7d8981}td select{padding:7px;border:1px solid #ddd;margin-right:5px}@media(max-width:800px){.hero{min-height:680px;background-position:56% center}.brand img{width:150px;height:58px}.footer .brand img{width:190px;height:82px}.links{display:none}.nav{height:70px}.hero-in{margin:0}.section{padding:65px 6%}.head{display:block}.cards,.steps{grid-template-columns:1fr}.band,.contact{grid-template-columns:1fr}.bandphoto{min-height:280px}.bandcopy{padding:48px 8%}.features{grid-template-columns:1fr}.contact{padding:60px 6%;gap:25px}.twocol{grid-template-columns:1fr}.form{padding:20px}.footlinks{gap:15px}}
+
+.destination-cards .photo{overflow:hidden}.destination-cards .photo img{width:100%;height:100%;object-fit:cover;display:block}.destination-cards .tripbody p{min-height:0}
+
+
+/* WhatsApp floating contact button – shared by all public pages */
+.whatsapp-float{position:fixed;right:22px;bottom:22px;z-index:99999;display:flex;align-items:center;gap:10px;padding:13px 18px;border-radius:999px;background:#25D366;color:#fff!important;font:700 13px 'DM Sans',sans-serif;letter-spacing:.2px;box-shadow:0 8px 24px rgba(0,0,0,.22);transition:transform .2s ease,box-shadow .2s ease}
+.whatsapp-float:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,.28)}
+.whatsapp-float svg{width:23px;height:23px;fill:currentColor;flex:none}
+@media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px;font-size:12px}.whatsapp-float svg{width:21px;height:21px}}
+
+
+/* CEYLVARON TOURS — shared dark emerald glass surfaces */
+:root{
+  --green:#1d5a4b;
+  --deep:#071f1b;
+  --cream:#0b2923;
+  --ink:#f1eee5;
+  --muted:#c1cec6;
+}
+html,body{background:#071f1b!important;color:#f1eee5}
+body{
+  background:
+    radial-gradient(ellipse at 12% 8%,rgba(36,105,84,.28),transparent 42%),
+    linear-gradient(145deg,#061b17 0%,#0a2a23 48%,#071f1b 100%)!important;
+  background-attachment:fixed!important;
+}
+.section,.gallery-wrap,.admin-bg,.admin-main{
+  background:rgba(8,34,28,.72)!important;
+  color:#f1eee5!important;
+  -webkit-backdrop-filter:blur(18px) saturate(125%);
+  backdrop-filter:blur(18px) saturate(125%);
+}
+.band,.contact{
+  background:rgba(5,27,23,.82)!important;
+  color:#f1eee5!important;
+  -webkit-backdrop-filter:blur(20px) saturate(130%);
+  backdrop-filter:blur(20px) saturate(130%);
+}
+.trip,.panel,.tablewrap,.form{
+  background:rgba(20,57,48,.76)!important;
+  color:#f1eee5!important;
+  border:1px solid rgba(220,190,130,.24)!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
+  -webkit-backdrop-filter:blur(18px) saturate(130%);
+  backdrop-filter:blur(18px) saturate(130%);
+}
+.tripbody p,.head>p,.bandcopy>p:not(.eyebrow),.steps p,
+.features small,.muted,.gallery-intro p{
+  color:#c3d0c9!important;
+}
+.tripbody small,.tripbody a,.gallery-back{color:#e0c58e!important}
+.tripbody a,.features div,.copy,.adminbar{border-color:rgba(224,197,142,.24)!important}
+.photo span,.mini,.gallery-filter,.folder-back{
+  background:rgba(9,38,31,.9)!important;
+  color:#f3ead8!important;
+  border:1px solid rgba(224,197,142,.35)!important;
+  -webkit-backdrop-filter:blur(12px);
+  backdrop-filter:blur(12px);
+}
+.gallery-intro h2,.folder-heading{color:#f1eee5!important}
+.gallery-card{
+  background:rgba(20,57,48,.72)!important;
+  border:1px solid rgba(224,197,142,.22)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.24)!important;
+}
+.gallery-filter.active,.gallery-filter:hover{
+  background:rgba(191,151,83,.9)!important;color:#102d25!important;
+  border-color:#d8b779!important;
+}
+.form label,.login label{color:#f0e8d9!important}
+.form input,.form select,.form textarea,.login input{
+  background:rgba(248,248,244,.97)!important;color:#172a27!important;
+  border:1px solid rgba(224,197,142,.42)!important;
+}
+.tablewrap{overflow:auto}
+th{background:rgba(7,31,27,.96)!important;color:#f1eee5!important}
+td{color:#e5ece7!important;border-color:rgba(224,197,142,.18)!important}
+td select{background:#f8f8f4!important;color:#172a27!important}
+.footer{background:rgba(3,18,15,.96)!important;color:#e8eee9!important}
+.footer>div:first-child>p,.footlinks{color:#c8d4cd!important}
+
+
+/* All-Island Sri Lanka Discovery — itinerary glass panel */
+.all-island-tour .tour-photo{position:relative;display:block;width:100%;height:clamp(230px,38vw,360px);overflow:hidden}
+.all-island-tour .tour-photo img{display:block;width:100%;height:100%;object-fit:cover}
+.all-island-tour .tour-photo span{position:absolute;left:16px;top:16px;max-width:calc(100% - 32px);padding:10px 14px;background:rgba(5,25,21,.86);border:1px solid rgba(220,190,130,.42);color:#f5ead5;font-size:10px;letter-spacing:1px}
+.all-island-itinerary{background:rgba(5,27,23,.86)!important;color:#e8eee9!important;border:1px solid rgba(220,190,130,.3)!important;box-shadow:0 18px 44px rgba(0,0,0,.28)!important;-webkit-backdrop-filter:blur(20px) saturate(130%);backdrop-filter:blur(20px) saturate(130%)}
+.all-island-itinerary .heritage-itinerary-head{border-color:rgba(220,190,130,.24)!important}
+.all-island-itinerary .heritage-itinerary-title,.all-island-itinerary .heritage-day h5,.all-island-inclusions h5{color:#f3ead9!important}
+.all-island-itinerary .heritage-itinerary-kicker{color:#d9b878!important}
+.all-island-itinerary .heritage-itinerary-meta{color:#d4c7ac!important}
+.all-island-itinerary .heritage-day{border-color:rgba(220,190,130,.2)!important}
+.all-island-itinerary .heritage-day-number{border-color:#c9a86a!important;color:#e0c58e!important}
+.all-island-itinerary .heritage-day p{color:#d1dcd5!important}
+.all-island-itinerary .heritage-day-media img{border:1px solid rgba(220,190,130,.2);border-radius:8px}
+.all-island-itinerary .heritage-day-media figcaption,.all-island-itinerary .heritage-day-media a{color:#d8c9a9!important}
+.all-island-inclusions{margin-top:24px;padding:22px;border:1px solid rgba(220,190,130,.28);border-radius:8px;background:rgba(18,57,47,.58)}
+.all-island-inclusions h5{margin:0 0 10px;font:600 1.4rem 'Cormorant Garamond',serif}
+.all-island-inclusions ul{margin:0 0 22px;padding-left:20px;color:#d6e0d9;font:400 13px/1.9 'Manrope',sans-serif}
+.all-island-inclusions li::marker{color:#d9b878}
+.all-island-inclusions .all-island-note{margin:4px 0 0;padding:14px 16px;border-left:2px solid #c9a86a;background:rgba(4,22,18,.5);color:#c8d4cc;font:400 12px/1.8 'Manrope',sans-serif}
+
+/* All-Island 16-day tour selection */
+.all-island-select{margin:14px 0 8px;display:inline-block;text-decoration:none}
