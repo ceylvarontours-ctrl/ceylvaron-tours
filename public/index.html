@@ -21,6 +21,30 @@
 .whatsapp-contact-link{display:inline-flex;align-items:center;justify-content:center;gap:9px;margin-top:18px;padding:14px 20px;background:#25D366;color:#fff!important;font:700 12px 'Manrope',sans-serif;letter-spacing:.5px;text-transform:uppercase;border-radius:3px}
 .whatsapp-contact-link svg{width:20px;height:20px;fill:currentColor}
 @media(max-width:600px){.whatsapp-float{right:14px;bottom:14px;padding:12px 15px;font-size:12px}.whatsapp-float svg{width:21px;height:21px}}
+
+/* Premium glass tour statistics — homepage only */
+.ct-tour-stats{position:relative;isolation:isolate;overflow:hidden;padding:76px 7%;background:linear-gradient(125deg,rgba(5,31,26,.97),rgba(13,62,51,.93)),url('/seegiriya-01.jpg') center 44%/cover;color:#fff}
+.ct-tour-stats:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at 82% 15%,rgba(209,174,105,.19),transparent 36%),linear-gradient(90deg,rgba(3,20,17,.35),transparent)}
+.ct-tour-stats-inner{max-width:1240px;margin:auto}
+.ct-tour-stats-heading{max-width:650px;margin-bottom:30px}
+.ct-tour-stats-heading .eyebrow{color:#dfc184;letter-spacing:2.4px;font-size:10px;font-weight:800}
+.ct-tour-stats-heading h2{font:600 clamp(2.2rem,4.4vw,3.6rem)/1.04 'Playfair Display',serif;color:#fff;margin:12px 0}
+.ct-tour-stats-heading>p:last-child{max-width:570px;color:#d4e0d9;font:400 13px/1.85 'DM Sans',sans-serif}
+.ct-tour-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}
+.ct-tour-stat-card{min-height:190px;padding:25px 22px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:9px;border:1px solid rgba(236,215,169,.26);border-radius:18px;background:linear-gradient(135deg,rgba(255,255,255,.16),rgba(255,255,255,.055));box-shadow:0 15px 45px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.19);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.ct-tour-stat-card.ct-tour-stat-featured{border-color:rgba(226,193,126,.58);background:linear-gradient(145deg,rgba(190,151,78,.25),rgba(255,255,255,.075))}
+.ct-tour-stat-number{font:600 clamp(3.6rem,6vw,5.1rem)/.95 'Playfair Display',serif;color:#f0d59a;letter-spacing:-2px}
+.ct-tour-stat-card strong{font:600 1.55rem/1.1 'Playfair Display',serif;color:#fff}
+.ct-tour-stat-icon{font:400 27px/1 Georgia,serif;color:#e5c786}
+.ct-tour-stat-label{font:800 9px/1.5 'DM Sans',sans-serif;letter-spacing:1.5px;color:#e5c786}
+.ct-tour-stat-note{font:400 11px/1.6 'DM Sans',sans-serif;color:#d4e0d9}
+.ct-tour-stats-link{display:inline-flex;align-items:center;gap:16px;margin-top:25px;padding:13px 19px;border:1px solid rgba(226,193,126,.7);border-radius:999px;color:#f2d99f!important;background:rgba(255,255,255,.08);backdrop-filter:blur(12px);font:700 11px 'DM Sans',sans-serif;letter-spacing:.3px}
+.ct-tour-stats-link span{font-size:17px}
+.ct-tour-stats-disclaimer{margin:15px 0 0;color:rgba(220,232,225,.67);font:400 10px/1.6 'DM Sans',sans-serif}
+@media(max-width:900px){.ct-tour-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.ct-tour-stats{padding:55px 6%}.ct-tour-stat-grid{gap:10px}.ct-tour-stat-card{min-height:155px;padding:19px 15px;border-radius:14px}.ct-tour-stat-number{font-size:3.7rem}.ct-tour-stat-card strong{font-size:1.25rem}.ct-tour-stat-label{font-size:8px;letter-spacing:1px}.ct-tour-stat-note{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.ct-tour-stat-card{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/intl-tel-input@25.3.1/build/css/intlTelInput.css">
 <style>
@@ -351,13 +375,49 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://ceylvarontours.com/#organization","name":"CEYLVARON TOURS","url":"https://ceylvarontours.com/","logo":{"@type":"ImageObject","url":"https://ceylvarontours.com/logo.PNG"},"description":"Tailor-made private journeys and travel experiences across Sri Lanka."},{"@type":"WebSite","@id":"https://ceylvarontours.com/#website","url":"https://ceylvarontours.com/","name":"CEYLVARON TOURS","publisher":{"@id":"https://ceylvarontours.com/#organization"},"inLanguage":"en"}]}</script>
 <meta name="robots" content="index,follow,max-image-preview:large">
-
-<link rel="stylesheet" href="/glass-theme.css?v=20261203">
 </head>
 <body><div class="top" aria-label="Curated Sri Lanka journeys, local experts, made for you"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span></div></div>
 <nav class="nav"><div class="perahera-lane" aria-hidden="true"><div class="perahera-track"><img src="/perahera-procession-strip.png" alt=""></div></div><a class="brand" href="/" aria-label="Ceylvaron Tours home"><img src="/logo.PNG" alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations"></a><div class="links"><a href="/#journeys">Journeys</a><a href="/#reviews">Guest Reviews</a><a href="/#destinations">Destinations</a><a href="/gallery.html">Gallery</a><a href="/#difference">Our Difference</a><a href="/#how">How It Works</a><a href="/#contact">Contact</a></div><span class="ceyl-sri-lanka-flag" role="img" aria-label="Sri Lankan national flag"><img class="ceyl-flag-img" src="https://flagcdn.com/w160/lk.png" alt="Sri Lankan national flag" width="80" height="40" loading="eager" decoding="async"></span><div class="nav-time-cta"><div class="ct-live-clock" id="ct-live-clock" aria-label="Live local date and time"><span class="ct-live-clock-date" id="ct-live-date">--</span><span class="ct-live-clock-time" id="ct-live-time">--:--:--</span><span class="ct-live-clock-label">YOUR LOCAL TIME</span></div>
 <a class="navbtn" href="/#contact">Plan My Trip</a></div></nav>
 <header class="hero"><div class="hero-in"><p class="eyebrow">A LITTLE ISLAND. A WORLD OF WONDER.</p><h1>Find your own<br>way through Sri Lanka.</h1><p>Ancient kingdoms, wild landscapes and warm island hospitality. Discover the real Sri Lanka on a journey shaped around you.</p><a class="btn gold" href="#journeys">Explore our journeys</a><div class="trust"><span>Local knowledge</span><span>Private journeys</span><span>Thoughtfully planned</span></div></div></header>
+<!-- CEYLVARON TOURS — verified package statistics -->
+<section class="ct-tour-stats" aria-label="CEYLVARON TOURS package overview">
+  <div class="ct-tour-stats-inner">
+    <div class="ct-tour-stats-heading">
+      <p class="eyebrow">THE CEYLVARON COLLECTION</p>
+      <h2>Find the journey<br>that speaks to you.</h2>
+      <p>Explore our collection of thoughtfully planned private journeys across Sri Lanka. Every itinerary can be personalised to your dates, interests and pace.</p>
+    </div>
+    <div class="ct-tour-stat-grid">
+      <article class="ct-tour-stat-card ct-tour-stat-featured">
+        <span class="ct-tour-stat-number" id="ct-completed-tours-count">0</span>
+        <span class="ct-tour-stat-label">TOTAL COMPLETED TOURS</span>
+        <span class="ct-tour-stat-note">Journeys successfully completed by our guests</span>
+      </article>
+      <article class="ct-tour-stat-card">
+        <span class="ct-tour-stat-icon" aria-hidden="true">⌖</span>
+        <strong>Island-wide</strong>
+        <span class="ct-tour-stat-label">TRAVEL EXPERIENCES</span>
+        <span class="ct-tour-stat-note">From heritage sites to the coast</span>
+      </article>
+      <article class="ct-tour-stat-card">
+        <span class="ct-tour-stat-icon" aria-hidden="true">✧</span>
+        <strong>Made for you</strong>
+        <span class="ct-tour-stat-label">PRIVATE JOURNEYS</span>
+        <span class="ct-tour-stat-note">Personalised to your travel style</span>
+      </article>
+      <article class="ct-tour-stat-card">
+        <span class="ct-tour-stat-icon" aria-hidden="true">◷</span>
+        <strong>Flexible</strong>
+        <span class="ct-tour-stat-label">TRIP DURATIONS</span>
+        <span class="ct-tour-stat-note">Choose a route and tailor the pace</span>
+      </article>
+    </div>
+    <a class="ct-tour-stats-link" href="#journeys">Explore our featured journeys <span aria-hidden="true">↗</span></a>
+    <p class="ct-tour-stats-disclaimer">Completed tours are counted automatically from enquiries marked “Completed” in the CEYLVARON TOURS Admin dashboard.</p>
+  </div>
+</section>
+
 <section class="section" id="journeys"><div class="head"><div><p class="eyebrow">CHOOSE YOUR ADVENTURE</p><h2>Journeys worth<br>remembering.</h2></div><p>Explore a few ways to experience the island. Every itinerary can be tailored to your pace. Prices are provided after checking your dates, group size and supplier availability.</p></div>
 <div class="cards">
 <article class="trip"><div class="photo sigiriya"><img src="/island-heritage-trail.jpg" alt="Sigiriya Rock Fortress, Sri Lanka — Island Heritage Trail" loading="lazy"><span>Culture & Heritage</span></div><div class="tripbody"><small>5 DAYS · PRIVATE JOURNEY</small><h3>Island Heritage Trail</h3><p>Discover ancient cities, sacred places and the stories behind Sri Lanka's remarkable past.</p>
@@ -949,6 +1009,22 @@ A wonderful experience that I will always remember. Highly recommended for anyon
   }
   updateCeylvaronClock();
   setInterval(updateCeylvaronClock,1000);
+})();
+</script>
+
+<script>
+(async function loadCompletedToursCount(){
+  const counter = document.getElementById('ct-completed-tours-count');
+  if (!counter) return;
+  try {
+    const response = await fetch('/api/public-stats', { cache: 'no-store' });
+    if (!response.ok) throw new Error('Unable to load public statistics');
+    const data = await response.json();
+    const total = Number(data.completedTours);
+    if (Number.isFinite(total) && total >= 0) counter.textContent = total.toLocaleString();
+  } catch (error) {
+    console.warn('Completed tours count could not be loaded.', error);
+  }
 })();
 </script>
 </body></html>
