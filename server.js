@@ -154,7 +154,7 @@ function invoicePdfBuffer(enquiry) {
   doc.fillColor(ink).font("Helvetica").fontSize(8.2)
    .text(`Package: ${packageName}`, 321, 339, { width: 215, height: 26, ellipsis: true })
    .text(`Start Date: ${safe(enquiry.start_date || "To be arranged")}`, 321, 370, { width: 215, height: 13, ellipsis: true })
-   .text(`Duration: ${enquiry.duration ? `${enquiry.duration} days` : "Flexible"}`, 321, 388, { width: 215, height: 13, ellipsis: true })
+   .text(`Duration: ${enquiry.duration ? (/day/i.test(String(enquiry.duration)) ? enquiry.duration : `${enquiry.duration} days`) : "Flexible"}`, 321, 388, { width: 215, height: 13, ellipsis: true })
    .text(`Guests: ${safe(enquiry.guests || 1)}`, 321, 406, { width: 215, height: 13, ellipsis: true });
 
   // Description row.
@@ -166,7 +166,7 @@ function invoicePdfBuffer(enquiry) {
   doc.roundedRect(42, 481, 511, 48, 8).fill(white);
   doc.roundedRect(42, 481, 511, 48).lineWidth(1).stroke("#B8CEC2");
   doc.fillColor(ink).font("Helvetica").fontSize(8.5)
-   .text(packageName, 57, 499, { width: 335, height: 20, ellipsis: true })
+   .text(/safari/i.test(packageName) ? `${packageName} (entrance, jeep, government tax & service included)` : packageName, 57, 499, { width: 335, height: 20, ellipsis: true })
    .text(money(total), 420, 499, { width: 118, align: "right" });
 
   // Payment summary panel.
@@ -247,11 +247,15 @@ app.post("/api/enquiries", (req, res) => {
  const guests = Math.max(1, Math.min(30, parseInt(req.body.guests, 10) || 2));
  const interest = clean(req.body.interest), message = clean(req.body.message);
  const phone = clean(req.body.phone), tour_package = clean(req.body.tour_package), vehicle = clean(req.body.vehicle);
+ const adults = Math.max(1, Math.min(6, parseInt(req.body.adults, 10) || 1));
+ // Server-side rates are authoritative; never trust a client-submitted amount.
+ const safariRate = /kaudulla/i.test(tour_package) ? 72 : /minneriya/i.test(tour_package) ? 72 : /hurulu/i.test(tour_package) ? 55 : 0;
+ const total_usd = safariRate ? Number((adults * safariRate).toFixed(2)) : 0;
  if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ ok: false, message: "Please enter your name and a valid email address." });
  if (!phone) return res.status(400).json({ ok: false, message: "Please enter your phone number." });
- const result = db.prepare(`INSERT INTO enquiries(name,email,country,start_date,duration,guests,interest,message,phone,tour_package,vehicle) VALUES(?,?,?,?,?,?,?,?,?,?,?)`)
-  .run(name, email, country, start_date, duration, guests, interest, message, phone, tour_package, vehicle);
- res.json({ ok: true, id: result.lastInsertRowid });
+ const result = db.prepare(`INSERT INTO enquiries(name,email,country,start_date,duration,guests,interest,message,phone,tour_package,vehicle,total_usd) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)`)
+  .run(name, email, country, start_date, duration, guests, interest, message, phone, tour_package, vehicle, total_usd);
+ res.json({ ok: true, id: result.lastInsertRowid, total_usd });
 });
 
 app.get("/admin/login", (req, res) => res.send(`<!doctype html><html><head><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin login</title>${adminPwaHead}<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin-glass.css"></head><body class="admin-bg"><form class="login panel" method="post" action="/admin/login"><p class="eyebrow">CEYLVARON TOURS</p><h1>Admin sign in</h1><label>Username<input name="username" required autocomplete="username"></label><label>Password<input type="password" name="password" required autocomplete="current-password"></label><button class="btn">Sign in</button><p class="muted">${req.query.error ? "Login details not recognised." : "Private management area"}</p><a href="/">← Back to website</a></form></body></html>`));
