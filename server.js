@@ -72,43 +72,115 @@ const clean = v => String(v || "").trim().slice(0, 1500);
 const moneyUSD = n => `$${Number(n || 0).toFixed(2)}`;
 function invoicePdfBuffer(enquiry) {
  return new Promise((resolve, reject) => {
-  const doc = new PDFDocument({ size: "A4", margin: 52 });
+  const doc = new PDFDocument({ size: "A4", margin: 46, bufferPages: true });
   const chunks = [];
   doc.on("data", chunk => chunks.push(chunk));
   doc.on("end", () => resolve(Buffer.concat(chunks)));
   doc.on("error", reject);
+
+  const green = "#123D32";
+  const deepGreen = "#0B2B24";
+  const gold = "#C6A15B";
+  const ink = "#26332F";
+  const muted = "#6D7772";
+  const pale = "#F4F7F5";
+  const line = "#E2E8E4";
   const total = Number(enquiry.total_usd || 0);
   const deposit = Number(enquiry.deposit_usd || 0);
-  doc.fillColor("#174b40").fontSize(22).text("CEYLVARON TOURS");
-  doc.moveDown(0.3).fillColor("#b28a3b").fontSize(10).text("SRI LANKA PRIVATE TOUR EXPERIENCES");
-  doc.moveDown(1).fillColor("#174b40").fontSize(20).text("INVOICE");
-  doc.moveDown(0.4).fillColor("#222").fontSize(10)
-   .text(`Invoice: ${enquiry.invoice_number || `CT-INV-${String(enquiry.id).padStart(5, "0")}`}`)
-   .text(`Booking reference: CT-${enquiry.id}`)
-   .text(`Date: ${new Date().toISOString().slice(0,10)}`);
-  doc.moveDown().fontSize(12).fillColor("#174b40").text("BILL TO");
-  doc.fontSize(10).fillColor("#222").text(enquiry.name).text(enquiry.email)
-   .text(enquiry.country || "").text(enquiry.phone || "");
-  doc.moveDown().fontSize(12).fillColor("#174b40").text("TOUR DETAILS");
-  doc.fontSize(10).fillColor("#222").text(`Package: ${enquiry.tour_package || enquiry.interest || "Custom journey"}`)
-   .text(`Start date: ${enquiry.start_date || "To be arranged"}`)
-   .text(`Duration: ${enquiry.duration ? `${enquiry.duration} days` : "Flexible"}`)
-   .text(`Guests: ${enquiry.guests || 1}`);
-  doc.moveDown(1);
-  const x=52, y=doc.y;
-  doc.rect(x,y,490,26).fill("#174b40");
-  doc.fillColor("#fff").fontSize(10).text("DESCRIPTION",x+10,y+8)
-   .text("AMOUNT (USD)",x+370,y+8,{width:110,align:"right"});
-  doc.fillColor("#222").text(enquiry.tour_package || enquiry.interest || "Tour package",x+10,y+40,{width:300})
-   .text(moneyUSD(total),x+370,y+40,{width:110,align:"right"});
-  const summaryY=y+88;
-  doc.moveTo(x,summaryY).lineTo(x+490,summaryY).strokeColor("#ddd").stroke();
-  doc.fontSize(10).text("Total",x+270,summaryY+14).text(moneyUSD(total),x+370,summaryY+14,{width:110,align:"right"});
-  doc.text("Advance payment",x+270,summaryY+34).text(moneyUSD(deposit),x+370,summaryY+34,{width:110,align:"right"});
-  doc.fontSize(12).fillColor("#174b40").text("BALANCE DUE",x+270,summaryY+62)
-   .text(moneyUSD(Math.max(0,total-deposit)),x+370,summaryY+62,{width:110,align:"right"});
-  doc.moveDown(7).fontSize(9).fillColor("#666")
-   .text("Thank you for choosing CEYLVARON TOURS. Please contact us if you have any questions about this invoice.");
+  const balance = Math.max(0, total - deposit);
+  const invoiceNo = enquiry.invoice_number || `CT-INV-${String(enquiry.id).padStart(5, "0")}`;
+  const issueDate = new Date().toISOString().slice(0, 10);
+  const logoPath = path.join(__dirname, "public", "ceylvaron-invoice-logo.jpg");
+
+  // Premium brand header
+  doc.rect(0, 0, doc.page.width, 172).fill(deepGreen);
+  doc.rect(0, 168, doc.page.width, 4).fill(gold);
+  if (require("fs").existsSync(logoPath)) {
+   doc.image(logoPath, 46, 15, { fit: [175, 132], align: "left", valign: "center" });
+  } else {
+   doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(21).text("CEYLVARON TOURS", 48, 56);
+   doc.fillColor(gold).font("Helvetica").fontSize(8).text("DISCOVER SRI LANKA · BEYOND EXPECTATIONS", 49, 85);
+  }
+  doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(25)
+   .text("INVOICE", 350, 54, { width: 195, align: "right" });
+  doc.fillColor("#E7EDE9").font("Helvetica").fontSize(9)
+   .text("PRIVATE JOURNEYS · SRI LANKA", 350, 86, { width: 195, align: "right" });
+  doc.fillColor(gold).font("Helvetica-Bold").fontSize(10)
+   .text(invoiceNo, 350, 111, { width: 195, align: "right" });
+
+  // Invoice metadata strip
+  const metaY = 190;
+  doc.roundedRect(46, metaY, 503, 55, 8).fill(pale);
+  doc.fillColor(muted).font("Helvetica-Bold").fontSize(8)
+   .text("INVOICE DATE", 62, metaY + 12)
+   .text("BOOKING REFERENCE", 235, metaY + 12)
+   .text("CURRENCY", 425, metaY + 12);
+  doc.fillColor(ink).font("Helvetica-Bold").fontSize(10)
+   .text(issueDate, 62, metaY + 29)
+   .text(`CT-${enquiry.id}`, 235, metaY + 29)
+   .text("USD · US DOLLAR", 425, metaY + 29);
+
+  // Customer and journey details
+  const cardsY = 267;
+  doc.roundedRect(46, cardsY, 242, 132, 8).lineWidth(1).strokeColor(line).stroke();
+  doc.roundedRect(305, cardsY, 244, 132, 8).lineWidth(1).strokeColor(line).stroke();
+  doc.fillColor(gold).rect(46, cardsY, 242, 4).fill();
+  doc.fillColor(gold).rect(305, cardsY, 244, 4).fill();
+  doc.fillColor(green).font("Helvetica-Bold").fontSize(9).text("BILLED TO", 62, cardsY + 18);
+  doc.fillColor(ink).font("Helvetica-Bold").fontSize(12).text(enquiry.name || "Guest", 62, cardsY + 39, { width: 210 });
+  doc.fillColor(muted).font("Helvetica").fontSize(9)
+   .text(enquiry.email || "", 62, cardsY + 60, { width: 210 })
+   .text(enquiry.country || "", 62, cardsY + 77, { width: 210 })
+   .text(enquiry.phone || "", 62, cardsY + 94, { width: 210 });
+
+  doc.fillColor(green).font("Helvetica-Bold").fontSize(9).text("JOURNEY DETAILS", 321, cardsY + 18);
+  doc.fillColor(ink).font("Helvetica-Bold").fontSize(11)
+   .text(enquiry.tour_package || enquiry.interest || "Custom journey", 321, cardsY + 39, { width: 210 });
+  doc.fillColor(muted).font("Helvetica").fontSize(9)
+   .text(`Start date: ${enquiry.start_date || "To be arranged"}`, 321, cardsY + 63, { width: 210 })
+   .text(`Duration: ${enquiry.duration ? `${enquiry.duration} days` : "Flexible"}`, 321, cardsY + 81, { width: 210 })
+   .text(`Guests: ${enquiry.guests || 1}`, 321, cardsY + 99, { width: 210 });
+
+  // Itemised amount
+  const tableY = 425;
+  doc.fillColor(green).roundedRect(46, tableY, 503, 31, 5).fill();
+  doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(8)
+   .text("DESCRIPTION", 62, tableY + 11)
+   .text("AMOUNT (USD)", 390, tableY + 11, { width: 140, align: "right" });
+  doc.fillColor(ink).font("Helvetica").fontSize(10)
+   .text(enquiry.tour_package || enquiry.interest || "Private tour package", 62, tableY + 49, { width: 300 });
+  doc.font("Helvetica-Bold").text(moneyUSD(total), 390, tableY + 49, { width: 140, align: "right" });
+  doc.moveTo(46, tableY + 79).lineTo(549, tableY + 79).lineWidth(1).strokeColor(line).stroke();
+
+  // Totals panel
+  const totalsY = tableY + 98;
+  doc.fillColor(muted).font("Helvetica").fontSize(9)
+   .text("Tour total", 315, totalsY)
+   .text("Advance payment received", 315, totalsY + 23);
+  doc.fillColor(ink).font("Helvetica-Bold").fontSize(10)
+   .text(moneyUSD(total), 420, totalsY, { width: 110, align: "right" })
+   .text(moneyUSD(deposit), 420, totalsY + 23, { width: 110, align: "right" });
+  doc.moveTo(305, totalsY + 47).lineTo(549, totalsY + 47).lineWidth(1).strokeColor(gold).stroke();
+  doc.fillColor(green).font("Helvetica-Bold").fontSize(11)
+   .text("BALANCE DUE", 315, totalsY + 60)
+   .text(moneyUSD(balance), 420, totalsY + 59, { width: 110, align: "right" });
+
+  // Payment status and footer
+  const paymentLabel = deposit >= total && total > 0 ? "PAID IN FULL" : deposit > 0 ? "PARTIALLY PAID" : "PAYMENT DUE";
+  const statusColor = paymentLabel === "PAID IN FULL" ? "#28734F" : gold;
+  doc.roundedRect(46, 630, 185, 29, 14).fill(statusColor);
+  doc.fillColor("#FFFFFF").font("Helvetica-Bold").fontSize(8)
+   .text(paymentLabel, 46, 640, { width: 185, align: "center" });
+
+  doc.moveTo(46, 690).lineTo(549, 690).lineWidth(1).strokeColor(line).stroke();
+  doc.fillColor(green).font("Helvetica-Bold").fontSize(10)
+   .text("Thank you for choosing CEYLVARON TOURS.", 46, 707, { width: 503, align: "center" });
+  doc.fillColor(muted).font("Helvetica").fontSize(8)
+   .text("Discover Sri Lanka · Beyond Expectations", 46, 725, { width: 503, align: "center" })
+   .text("Please keep this invoice for your records. Contact our team if you have any questions.", 46, 741, { width: 503, align: "center" });
+  doc.fillColor(gold).fontSize(8)
+   .text("CEYLVARON TOURS  |  SRI LANKA", 46, 778, { width: 503, align: "center" });
+
   doc.end();
  });
 }
