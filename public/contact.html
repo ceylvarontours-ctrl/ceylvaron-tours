@@ -630,4 +630,34 @@ A wonderful experience that I will always remember. Highly recommended for anyon
   }
 })();
 </script>
-<script id="ceylvaron-glass-menu-script">(()=>{const b=document.querySelector('.ceyl-menu-toggle'),d=document.querySelector('.ceyl-drawer'),o=document.querySelector('.ceyl-drawer-backdrop'),c=document.querySelector('.ceyl-drawer-close');if(!b||!d||!o)return;const open=()=>{o.hidden=false;requestAnimationFrame(()=>{o.classList.add('open');d.classList.add('open')});d.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';c?.focus()};const close=()=>{o.classList.remove('open');d.classList.remove('open');d.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.body.style.overflow='';setTimeout(()=>{o.hidden=true},300);b.focus()};b.addEventListener('click',open);c?.addEventListener('click',close);o.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))close()});})();</script></body></html>
+<script id="ceylvaron-glass-menu-script">(()=>{const b=document.querySelector('.ceyl-menu-toggle'),d=document.querySelector('.ceyl-drawer'),o=document.querySelector('.ceyl-drawer-backdrop'),c=document.querySelector('.ceyl-drawer-close');if(!b||!d||!o)return;const open=()=>{o.hidden=false;requestAnimationFrame(()=>{o.classList.add('open');d.classList.add('open')});d.setAttribute('aria-hidden','false');b.setAttribute('aria-expanded','true');document.body.style.overflow='hidden';c?.focus()};const close=()=>{o.classList.remove('open');d.classList.remove('open');d.setAttribute('aria-hidden','true');b.setAttribute('aria-expanded','false');document.body.style.overflow='';setTimeout(()=>{o.hidden=true},300);b.focus()};b.addEventListener('click',open);c?.addEventListener('click',close);o.addEventListener('click',close);document.addEventListener('keydown',e=>{if(e.key==='Escape'&&d.classList.contains('open'))close()});})();</script>
+<script id="ceylvaron-tour-prefill">
+(function(){
+  function prefillSelectedTour(){
+    var params = new URLSearchParams(window.location.search);
+    var tour = params.get('tour');
+    var duration = params.get('duration');
+    if(!tour) return;
+    var packageField = document.getElementById('tour-package');
+    var durationField = document.getElementById('trip-duration');
+    var messageField = document.querySelector('#enquiry textarea[name="message"]');
+    if(packageField){
+      var option = Array.from(packageField.options).find(function(item){ return item.text.trim() === tour || item.value === tour; });
+      if(option) packageField.value = option.value || option.text;
+    }
+    if(durationField && duration){
+      var durationOption = Array.from(durationField.options).find(function(item){ return item.value === duration || item.text.trim() === duration; });
+      if(durationOption) durationField.value = durationOption.value || durationOption.text;
+    }
+    if(messageField && !messageField.value.trim()){
+      messageField.value = 'I would like to enquire about the ' + tour + (duration ? ' (' + duration + ' days)' : '') + ' private tour.';
+    }
+    var form = document.getElementById('enquiry');
+    if(form) setTimeout(function(){ form.scrollIntoView({behavior:'smooth', block:'start'}); }, 150);
+  }
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', prefillSelectedTour, {once:true});
+  else prefillSelectedTour();
+})();
+</script>
+
+</body></html>

@@ -741,14 +741,14 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 </script>
 <script>
 function selectTourPackage(packageName, duration){
-  var packageField=document.getElementById('tour-package');
-  var durationField=document.getElementById('trip-duration');
-  var messageField=document.querySelector('#enquiry textarea[name="message"]');
-  if(packageField) packageField.value=packageName;
-  if(durationField) durationField.value=duration;
-  if(messageField && !messageField.value.trim()){
-    messageField.value='I would like to enquire about the '+packageName+' ('+duration+' days) private tour.';
-  }
+  // The enquiry form lives on contact.html, not on this page.
+  // Carry the selected package to that page instead of trying to fill
+  // fields that do not exist here.
+  var target = new URL('/contact.html', window.location.origin);
+  target.searchParams.set('tour', packageName);
+  target.searchParams.set('duration', String(duration));
+  target.hash = 'contact';
+  window.location.assign(target.toString());
 }
 function selectAllIslandTour(){
   selectTourPackage('All-Island Sri Lanka Discovery – 16 Days','16');
