@@ -1,0 +1,9 @@
+
+/* Recovery overrides: preserve clicks and prevent decorative layers blocking controls */
+.perahera-lane,.perahera-track,.perahera-track img{pointer-events:none!important}
+.ceyl-menu-toggle{position:relative!important;z-index:10002!important;pointer-events:auto!important;cursor:pointer!important}
+.ceyl-drawer{z-index:10004!important;pointer-events:auto!important}
+.ceyl-drawer-backdrop{z-index:10003!important;pointer-events:auto!important}
+.ceyl-drawer-backdrop[hidden]{display:none!important}
+.ceyl-drawer a,.ceyl-drawer button{pointer-events:auto!important;cursor:pointer!important}
+button,a,[role="button"]{ -webkit-tap-highlight-color:transparent; }
