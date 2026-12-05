@@ -404,6 +404,67 @@ p,li,label,input,select,textarea,button,.nav a,.tripbody small,.eyebrow,.top,.tr
 }
 </style>
 
+
+<style id="ceylvaron-mobile-header-left-alignment-fix">
+/* Mobile: align clock, logo and Plan My Trip as a left-hand stack; keep menu on right */
+@media (max-width:760px){
+  .nav{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 48px!important;
+    grid-template-rows:auto auto auto!important;
+    align-items:center!important;
+    justify-content:stretch!important;
+    justify-items:stretch!important;
+    gap:7px 8px!important;
+    padding:12px 12px 14px!important;
+    min-height:0!important;height:auto!important;
+    overflow:hidden!important;
+  }
+  .nav .perahera-lane{
+    grid-column:1 / -1!important;grid-row:1 / 4!important;
+    inset:0!important;z-index:0!important;pointer-events:none!important;
+  }
+  .nav>.brand{
+    grid-column:1!important;grid-row:2!important;
+    justify-self:start!important;align-self:center!important;
+    margin:0!important;padding:0!important;z-index:4!important;
+    text-align:left!important;
+  }
+  .nav>.brand img{
+    display:block!important;width:clamp(125px,38vw,170px)!important;
+    max-width:100%!important;max-height:76px!important;height:auto!important;
+    object-fit:contain!important;object-position:left center!important;
+  }
+  .nav>.nav-time-cta{display:contents!important}
+  .nav .ct-live-clock{
+    grid-column:1!important;grid-row:1!important;
+    justify-self:start!important;align-self:center!important;
+    margin:0!important;min-width:0!important;width:max-content!important;
+    max-width:calc(100vw - 105px)!important;padding:5px 9px!important;
+    z-index:5!important;text-align:left!important;
+  }
+  .nav .ct-live-clock-date{display:block!important;font-size:8px!important;letter-spacing:.5px!important;text-align:left!important}
+  .nav .ct-live-clock-time{font-size:16px!important;letter-spacing:.8px!important;text-align:left!important}
+  .nav .ct-live-clock-label{display:block!important;font-size:6px!important;letter-spacing:1px!important;text-align:left!important}
+  .nav .nav-time-cta>.navbtn{
+    grid-column:1!important;grid-row:3!important;
+    justify-self:start!important;align-self:center!important;
+    display:inline-flex!important;align-items:center!important;justify-content:center!important;
+    margin:0!important;padding:9px 20px!important;min-height:38px!important;z-index:5!important;
+  }
+  .nav>.ceyl-menu-toggle{
+    position:absolute!important;right:10px!important;top:50%!important;
+    transform:translateY(-50%)!important;z-index:20!important;
+    width:43px!important;min-width:43px!important;height:43px!important;
+    padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  }
+  .nav>.ceyl-sri-lanka-flag{
+    position:absolute!important;right:12px!important;top:10px!important;
+    z-index:8!important;order:initial!important;
+  }
+}
+</style>
+
 </head>
 <body><div aria-label="Curated Sri Lanka journeys, local experts, made for you" class="top"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span></div></div>
 <nav class="nav"><div aria-hidden="true" class="perahera-lane"><div class="perahera-track"><img alt="" src="/perahera-procession-strip.png"/></div></div><a aria-label="Ceylvaron Tours home" class="brand" href="/"><img alt="CEYLVARON TOURS — Discover Sri Lanka, Beyond Expectations" src="/logo.PNG"/></a><span aria-label="Sri Lankan national flag" class="ceyl-sri-lanka-flag" role="img"><img alt="Sri Lankan national flag" class="ceyl-flag-img" decoding="async" height="40" loading="eager" src="https://flagcdn.com/w160/lk.png" width="80"/></span><div class="nav-time-cta"><div aria-label="Live local date and time" class="ct-live-clock" id="ct-live-clock"><span class="ct-live-clock-date" id="ct-live-date">--</span><span class="ct-live-clock-time" id="ct-live-time">--:--:--</span><span class="ct-live-clock-label">YOUR LOCAL TIME</span></div>
