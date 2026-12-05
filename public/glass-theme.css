@@ -82,3 +82,15 @@ body:not(.admin-bg) .tablewrap{background:rgba(8,35,29,.72)!important;border:1px
  body:not(.admin-bg) .nav{background:rgba(4,24,20,.92)!important}
 }
 @media(prefers-reduced-motion:reduce){body:not(.admin-bg) *{transition:none!important;scroll-behavior:auto!important}}
+
+
+/* CEYLVARON mobile footer and floating WhatsApp collision fix */
+.footer{position:relative!important;isolation:isolate!important}
+.footer .copy{overflow-wrap:anywhere!important;line-height:1.7!important}
+@media(max-width:760px){
+  .footer{padding:30px 6% calc(92px + env(safe-area-inset-bottom))!important}
+  .footer .brand img{max-width:min(58vw,170px)!important;height:auto!important}
+  .footer .footlinks{display:flex!important;flex-wrap:wrap!important;gap:12px 18px!important;line-height:1.6!important}
+  .footer .copy{padding-top:15px!important;padding-right:0!important;max-width:100%!important;font-size:10px!important}
+  .whatsapp-float{right:12px!important;bottom:calc(12px + env(safe-area-inset-bottom))!important;max-width:calc(100vw - 24px)!important;padding:10px 14px!important;font-size:12px!important}
+}
