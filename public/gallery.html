@@ -253,6 +253,31 @@
 @media(prefers-reduced-motion:reduce){.ceyl-drawer,.ceyl-drawer-backdrop{transition:none!important}}
 </style><link rel="stylesheet" href="/ceylvaron-global-fix.css">
 <script src="/ceylvaron-global-fix.js" defer></script>
+
+<style id="ceylvaron-mobile-header-logo-stack-v2">
+/* Mobile header: clock above centered logo, Plan My Trip below, menu on right */
+@media (max-width:760px){
+  .nav{position:relative!important;display:grid!important;grid-template-columns:minmax(0,1fr) 48px!important;grid-template-rows:auto auto auto!important;align-items:center!important;justify-content:stretch!important;gap:7px 8px!important;padding:12px 12px 14px!important;min-height:0!important;height:auto!important;overflow:hidden!important;}
+  .nav .perahera-lane{grid-column:1 / -1!important;grid-row:1 / 4!important;inset:0!important;z-index:0!important;pointer-events:none!important;}
+  .nav>.brand{grid-column:1 / -1!important;grid-row:2!important;justify-self:center!important;align-self:center!important;z-index:4!important;margin:0!important;}
+  .nav>.brand img{display:block!important;width:clamp(125px,38vw,170px)!important;max-width:100%!important;max-height:76px!important;height:auto!important;object-fit:contain!important;}
+  .nav>.nav-time-cta{display:contents!important;}
+  .nav .ct-live-clock{grid-column:1!important;grid-row:1!important;justify-self:center!important;align-self:center!important;min-width:0!important;width:max-content!important;max-width:calc(100vw - 105px)!important;padding:5px 9px!important;z-index:5!important;}
+  .nav .ct-live-clock-date{display:block!important;font-size:8px!important;letter-spacing:.5px!important;}
+  .nav .ct-live-clock-time{font-size:16px!important;letter-spacing:.8px!important;}
+  .nav .ct-live-clock-label{display:block!important;font-size:6px!important;letter-spacing:1px!important;}
+  .nav .nav-time-cta>.navbtn{grid-column:1!important;grid-row:3!important;justify-self:center!important;align-self:center!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:9px 20px!important;min-height:38px!important;z-index:5!important;}
+  .nav>.ceyl-menu-toggle{position:absolute!important;right:10px!important;top:50%!important;transform:translateY(-50%)!important;z-index:20!important;grid-column:auto!important;grid-row:auto!important;width:43px!important;min-width:43px!important;height:43px!important;padding:0!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;}
+  .nav>.ceyl-menu-toggle .menu-word{display:none!important;}
+  .nav>.ceyl-sri-lanka-flag{position:absolute!important;right:10px!important;top:8px!important;width:32px!important;height:20px!important;margin:0!important;z-index:6!important;}
+}
+@media (max-width:380px){
+ .nav .ct-live-clock-date{display:block!important;font-size:7px!important;}
+ .nav .ct-live-clock-time{font-size:14px!important;}
+ .nav>.brand img{width:122px!important;}
+}
+</style>
+
 </head>
 <body>
 <div aria-label="Curated Sri Lanka journeys, local experts, made for you" class="top"><div class="top-marquee"><span>CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span><span aria-hidden="true">CURATED SRI LANKA JOURNEYS <b>✦</b> LOCAL EXPERTS <b>✦</b> MADE FOR YOU</span></div></div>
