@@ -110,3 +110,81 @@ td select{background:#f8f8f4!important;color:#172a27!important}
 .ct-seo-link-grid a span{color:#dfc18a;font:700 10px 'DM Sans',Arial,sans-serif;letter-spacing:1px;text-transform:uppercase}
 .ct-seo-link-grid a:hover{transform:translateY(-3px);border-color:#d6b477}
 @media(max-width:800px){.ct-seo-link-grid{grid-template-columns:1fr}}
+
+
+/* CEYLVARON TOURS — responsive layout safeguards (desktop styling preserved) */
+*,*::before,*::after{box-sizing:border-box}
+html{width:100%;max-width:100%;overflow-x:clip}
+body{width:100%;max-width:100%;margin:0;overflow-x:clip}
+img,video,iframe{max-width:100%}
+main,section,header,footer{min-width:0}
+.cards,.steps,.ct-home-gateway-inner,.ct-safari-page-links{min-width:0}
+.cards>*{min-width:0}
+.photo img{display:block;width:100%;height:100%;object-fit:cover}
+.safari-home-cards .photo{height:clamp(190px,25vw,290px);overflow:hidden}
+.safari-home-cards .photo img{width:100%;height:100%;object-fit:cover}
+.safari-home-cards .tripbody{height:auto;min-width:0}
+.safari-home-cards .tripbody .btn{max-width:100%;white-space:normal;line-height:1.5}
+.safari-home-note{max-width:1100px;margin:22px auto 0;padding:0 6%;font-size:12px;line-height:1.8;color:#cbd8d0}
+@media(max-width:760px){
+  .nav{
+    width:100%;height:auto;min-height:0;padding:10px 14px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"brand flag" "tools tools";
+    align-items:center;justify-content:stretch;gap:9px 12px;
+  }
+  .nav>.brand{grid-area:brand;min-width:0;max-width:100%}
+  .nav>.brand img{width:min(190px,100%);height:64px;object-position:left center}
+  .nav>.links{display:none!important}
+  .nav>.ceyl-sri-lanka-flag{grid-area:flag;justify-self:end;width:54px;height:32px;margin:0!important}
+  .nav>.nav-time-cta{grid-area:tools;width:100%;display:flex;flex-direction:row;align-items:center;justify-content:center;gap:12px}
+  .nav-time-cta .ct-live-clock{min-width:0;flex:1;max-width:220px;padding:7px 9px}
+  .nav-time-cta .ct-live-clock-time{font-size:17px;letter-spacing:.5px}
+  .nav-time-cta .ct-live-clock-label{font-size:7px;letter-spacing:1px}
+  .nav-time-cta .navbtn{display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:11px 14px;font-size:10px;white-space:nowrap}
+  .hero{min-height:560px;background-position:center center}
+  .hero-in{width:100%;max-width:720px;margin:0;padding:58px 22px}
+  .hero h1{font-size:clamp(39px,10vw,58px);line-height:1.02;overflow-wrap:normal}
+  .hero p:not(.eyebrow){font-size:15px;line-height:1.75}
+  .hero .btn{max-width:100%;white-space:normal}
+  .trust{gap:12px 18px;font-size:9px}
+  .section{width:100%;padding:52px 6%}
+  .head{width:100%;gap:16px}
+  .cards,.steps{width:100%;grid-template-columns:minmax(0,1fr);gap:20px}
+  .trip,.tripbody,.photo{min-width:0;max-width:100%}
+  .photo{height:auto;aspect-ratio:16/10}
+  .photo img{width:100%;height:100%;object-fit:cover}
+  .ct-home-gateway{padding:28px 16px 42px}
+  .ct-home-gateway-inner{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .ct-home-gateway-inner a{min-height:128px;padding:16px}
+  .ct-safari-page-links{grid-template-columns:minmax(0,1fr);gap:10px}
+  .safari-home-cards .photo{height:auto;aspect-ratio:16/10}
+  .safari-home-cards .tripbody{padding:20px}
+  .safari-home-cards .tripbody h3{font-size:24px}
+  .safari-home-cards .tripbody p{min-height:0}
+  .safari-home-note{padding:0;margin-top:18px}
+  .band,.contact{grid-template-columns:minmax(0,1fr)}
+  .footer{width:100%;padding-left:6%;padding-right:6%}
+}
+@media(max-width:420px){
+  .nav{padding:9px 11px;gap:8px 9px}
+  .nav>.brand img{width:min(165px,100%);height:56px}
+  .nav>.ceyl-sri-lanka-flag{width:46px;height:28px}
+  .nav-time-cta{gap:8px!important}
+  .nav-time-cta .ct-live-clock{padding:6px 7px}
+  .nav-time-cta .ct-live-clock-date{font-size:8px}
+  .nav-time-cta .ct-live-clock-time{font-size:15px}
+  .nav-time-cta .navbtn{padding:10px 11px;font-size:9px}
+  .ct-home-gateway-inner{grid-template-columns:minmax(0,1fr)}
+  .ct-home-gateway-inner a{min-height:110px}
+}
+
+/* Ensure standalone content wrappers always use the available viewport width */
+.ct-standalone-page{display:block;width:100%;max-width:100%;min-width:0}
+.ct-standalone-page>.section{width:100%;max-width:100%}
+.ct-standalone-page .wrap{display:block;width:100%;max-width:1180px;margin-left:auto;margin-right:auto;min-width:0}
+.ct-standalone-page .head,.ct-standalone-page .cards{width:100%;max-width:100%;min-width:0}
+@media(max-width:760px){
+  .ct-standalone-page .section{padding-left:6%;padding-right:6%}
+  .ct-standalone-page .wrap{width:100%;max-width:none}
+}
